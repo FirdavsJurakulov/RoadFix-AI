@@ -1,0 +1,56 @@
+{
+  "years": [
+    2022,
+    2023,
+    2024
+  ],
+  "per_year": [
+    {
+      "year": 2022,
+      "all_collisions": 106004,
+      "all_ksi": 24935,
+      "numbered_major_road_ksi_with_grid": 11868,
+      "mrdb_links": 17840,
+      "screened_links": 4544,
+      "matched_within_50_all_links": 4524,
+      "ambiguous_within_50": 455,
+      "matched_within_50_screened_links": 1654
+    },
+    {
+      "year": 2023,
+      "all_collisions": 104258,
+      "all_ksi": 24960,
+      "numbered_major_road_ksi_with_grid": 11747,
+      "mrdb_links": 17860,
+      "screened_links": 4550,
+      "matched_within_50_all_links": 4552,
+      "ambiguous_within_50": 460,
+      "matched_within_50_screened_links": 1665
+    },
+    {
+      "year": 2024,
+      "all_collisions": 100927,
+      "all_ksi": 25069,
+      "numbered_major_road_ksi_with_grid": 11665,
+      "mrdb_links": 17940,
+      "screened_links": 4563,
+      "matched_within_50_all_links": 4561,
+      "ambiguous_within_50": 437,
+      "matched_within_50_screened_links": 1565
+    }
+  ],
+  "cohort_links": 4440,
+  "authorities": 203,
+  "ksi": 4826,
+  "positive_links": 2036,
+  "ksi_radius_25m": 3642,
+  "ksi_radius_100m": 5427,
+  "motor_vehicle_km": 85388387338,
+  "counted_link_years": 2595,
+  "categories": {
+    "PA": 3820,
+    "TA": 347,
+    "TM": 260,
+    "PM": 13
+  }
+}
