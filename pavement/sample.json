@@ -1,0 +1,61 @@
+{
+  "Czech/val": {
+    "candidate_images": 449,
+    "images": 120,
+    "boxes": {
+      "D40": 6,
+      "D00": 35,
+      "D20": 6,
+      "D10": 13
+    }
+  },
+  "Czech/test": {
+    "candidate_images": 558,
+    "images": 240,
+    "boxes": {
+      "D00": 94,
+      "D10": 38,
+      "D20": 13,
+      "D40": 14
+    }
+  },
+  "Czech/train": {
+    "candidate_images": 1822,
+    "images": 480,
+    "boxes": {
+      "D00": 355,
+      "D10": 145,
+      "D20": 64,
+      "D40": 81
+    }
+  },
+  "India/val": {
+    "candidate_images": 1158,
+    "images": 120,
+    "boxes": {
+      "D00": 34,
+      "D20": 35,
+      "D40": 36
+    }
+  },
+  "India/test": {
+    "candidate_images": 1554,
+    "images": 240,
+    "boxes": {
+      "D20": 69,
+      "D40": 129,
+      "D00": 66,
+      "D10": 3
+    }
+  },
+  "India/train": {
+    "candidate_images": 4994,
+    "images": 480,
+    "boxes": {
+      "D40": 388,
+      "D00": 194,
+      "D20": 244,
+      "D10": 12
+    }
+  }
+}
