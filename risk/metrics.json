@@ -1,0 +1,483 @@
+{
+  "seed": 3210,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 3598,
+      "n_test": 842,
+      "test_authorities": 41,
+      "test_ksi": 1079,
+      "models": {
+        "glm": {
+          "poisson_deviance": 1.479854389867322,
+          "count_mae": 1.0672103212232413,
+          "precision_at_10pct_rate": 0.5058823529411764,
+          "ndcg_at_10pct_rate": 0.6184254177924385,
+          "precision_at_10pct_count": 0.5336470588235294,
+          "ndcg_at_10pct_count": 0.6989337967236575,
+          "observed_to_predicted": 1.005303906610925
+        },
+        "lightgbm": {
+          "poisson_deviance": 1.4876215836196531,
+          "count_mae": 1.0473012167812408,
+          "precision_at_10pct_rate": 0.5529411764705883,
+          "ndcg_at_10pct_rate": 0.6804077729215848,
+          "precision_at_10pct_count": 0.5336470588235294,
+          "ndcg_at_10pct_count": 0.6972962530819233,
+          "observed_to_predicted": 0.9984305654625626
+        },
+        "mlp": {
+          "poisson_deviance": 1.4103207102943913,
+          "count_mae": 1.0290143412856663,
+          "precision_at_10pct_rate": 0.5294117647058824,
+          "ndcg_at_10pct_rate": 0.6216318962482038,
+          "precision_at_10pct_count": 0.5327058823529411,
+          "ndcg_at_10pct_count": 0.7182835462869337,
+          "observed_to_predicted": 0.9900674806694201
+        },
+        "mlp_no_mix": {
+          "poisson_deviance": 2.2444754075014877,
+          "count_mae": 1.2363546873878537,
+          "precision_at_10pct_rate": 0.25882352941176473,
+          "ndcg_at_10pct_rate": 0.2599846051778661,
+          "precision_at_10pct_count": 0.20611764705882352,
+          "ndcg_at_10pct_count": 0.2715086554408602,
+          "observed_to_predicted": 1.1691488430837298
+        },
+        "constant_rate": {
+          "poisson_deviance": 3.13294854314977,
+          "count_mae": 1.4580019145405982,
+          "precision_at_10pct_rate": 0.10095011876484561,
+          "ndcg_at_10pct_rate": 0.12339514720093119,
+          "precision_at_10pct_count": 0.06870588235294117,
+          "ndcg_at_10pct_count": 0.14139810913394787,
+          "observed_to_predicted": 1.2023666543394758
+        },
+        "volume": {
+          "poisson_deviance": 3.2008378175816397,
+          "count_mae": 1.4613846953852923,
+          "precision_at_10pct_rate": 0.0,
+          "ndcg_at_10pct_rate": 0.013742905826064052,
+          "precision_at_10pct_count": 0.022588235294117645,
+          "ndcg_at_10pct_count": 0.08772727109667894,
+          "observed_to_predicted": 1.2179666566476406
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 3506,
+      "n_test": 934,
+      "test_authorities": 41,
+      "test_ksi": 911,
+      "models": {
+        "glm": {
+          "poisson_deviance": 1.3697826225042522,
+          "count_mae": 0.8625440663451676,
+          "precision_at_10pct_rate": 0.43617021276595747,
+          "ndcg_at_10pct_rate": 0.43984650679522347,
+          "precision_at_10pct_count": 0.39525368248772513,
+          "ndcg_at_10pct_count": 0.5943319788362372,
+          "observed_to_predicted": 1.0871396390301857
+        },
+        "lightgbm": {
+          "poisson_deviance": 1.3566509278158114,
+          "count_mae": 0.8620064911553696,
+          "precision_at_10pct_rate": 0.4787234042553192,
+          "ndcg_at_10pct_rate": 0.4867231493060823,
+          "precision_at_10pct_count": 0.3983633387888707,
+          "ndcg_at_10pct_count": 0.6159997504357934,
+          "observed_to_predicted": 1.0321190624193775
+        },
+        "mlp": {
+          "poisson_deviance": 1.3247946670264716,
+          "count_mae": 0.8366206472909479,
+          "precision_at_10pct_rate": 0.4787234042553192,
+          "ndcg_at_10pct_rate": 0.5055011665539302,
+          "precision_at_10pct_count": 0.45155482815057285,
+          "ndcg_at_10pct_count": 0.6558616103350107,
+          "observed_to_predicted": 1.1226357544425247
+        },
+        "mlp_no_mix": {
+          "poisson_deviance": 1.6845896885563727,
+          "count_mae": 0.9982383309827019,
+          "precision_at_10pct_rate": 0.20212765957446807,
+          "ndcg_at_10pct_rate": 0.23395598209595617,
+          "precision_at_10pct_count": 0.17855973813420623,
+          "ndcg_at_10pct_count": 0.27408841764747655,
+          "observed_to_predicted": 0.9199244502294238
+        },
+        "constant_rate": {
+          "poisson_deviance": 2.3263114751060705,
+          "count_mae": 1.250155898298134,
+          "precision_at_10pct_rate": 0.10064239828693791,
+          "ndcg_at_10pct_rate": 0.11305000480617006,
+          "precision_at_10pct_count": 0.06644844517184943,
+          "ndcg_at_10pct_count": 0.17602726691953918,
+          "observed_to_predicted": 0.8555205049330438
+        },
+        "volume": {
+          "poisson_deviance": 2.2621795222914307,
+          "count_mae": 1.2064342905343899,
+          "precision_at_10pct_rate": 0.0,
+          "ndcg_at_10pct_rate": 0.02212752378195693,
+          "precision_at_10pct_count": 0.07708674304418986,
+          "ndcg_at_10pct_count": 0.1540145233069724,
+          "observed_to_predicted": 0.9049269125254766
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 3478,
+      "n_test": 962,
+      "test_authorities": 41,
+      "test_ksi": 949,
+      "models": {
+        "glm": {
+          "poisson_deviance": 1.2897688834121985,
+          "count_mae": 0.8605417940146297,
+          "precision_at_10pct_rate": 0.5360824742268041,
+          "ndcg_at_10pct_rate": 0.6207687977210434,
+          "precision_at_10pct_count": 0.5380870561282932,
+          "ndcg_at_10pct_count": 0.7398482781755708,
+          "observed_to_predicted": 0.9525447803112368
+        },
+        "lightgbm": {
+          "poisson_deviance": 1.3246007220184306,
+          "count_mae": 0.8692578529628499,
+          "precision_at_10pct_rate": 0.5360824742268041,
+          "ndcg_at_10pct_rate": 0.5913275129246034,
+          "precision_at_10pct_count": 0.5441008018327605,
+          "ndcg_at_10pct_count": 0.7102984331298923,
+          "observed_to_predicted": 0.9535215699556787
+        },
+        "mlp": {
+          "poisson_deviance": 1.268530354115983,
+          "count_mae": 0.8278798892233407,
+          "precision_at_10pct_rate": 0.5463917525773195,
+          "ndcg_at_10pct_rate": 0.5982762231418693,
+          "precision_at_10pct_count": 0.5277777777777778,
+          "ndcg_at_10pct_count": 0.7319011433608854,
+          "observed_to_predicted": 1.0006256065547865
+        },
+        "mlp_no_mix": {
+          "poisson_deviance": 1.8812401398393905,
+          "count_mae": 1.0996869169214467,
+          "precision_at_10pct_rate": 0.21649484536082475,
+          "ndcg_at_10pct_rate": 0.19608947750294695,
+          "precision_at_10pct_count": 0.17554410080183272,
+          "ndcg_at_10pct_count": 0.25429401868059376,
+          "observed_to_predicted": 0.8969068610335058
+        },
+        "constant_rate": {
+          "poisson_deviance": 2.659769781797923,
+          "count_mae": 1.321236596429587,
+          "precision_at_10pct_rate": 0.10083160083160085,
+          "ndcg_at_10pct_rate": 0.13258379770591472,
+          "precision_at_10pct_count": 0.11082474226804123,
+          "ndcg_at_10pct_count": 0.15319191177468022,
+          "observed_to_predicted": 0.8951405380322766
+        },
+        "volume": {
+          "poisson_deviance": 2.5493174037627098,
+          "count_mae": 1.2856874172100636,
+          "precision_at_10pct_rate": 0.0,
+          "ndcg_at_10pct_rate": 0.01516108931793448,
+          "precision_at_10pct_count": 0.044387170675830465,
+          "ndcg_at_10pct_count": 0.09970445526480397,
+          "observed_to_predicted": 0.9071277976596203
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 3657,
+      "n_test": 783,
+      "test_authorities": 40,
+      "test_ksi": 1017,
+      "models": {
+        "glm": {
+          "poisson_deviance": 1.404390907913592,
+          "count_mae": 1.0265180219060275,
+          "precision_at_10pct_rate": 0.4810126582278481,
+          "ndcg_at_10pct_rate": 0.6352368686222652,
+          "precision_at_10pct_count": 0.6582278481012658,
+          "ndcg_at_10pct_count": 0.7806714021343482,
+          "observed_to_predicted": 1.0036627710692239
+        },
+        "lightgbm": {
+          "poisson_deviance": 1.361054813144865,
+          "count_mae": 0.9940296945902477,
+          "precision_at_10pct_rate": 0.5443037974683544,
+          "ndcg_at_10pct_rate": 0.7485285723822871,
+          "precision_at_10pct_count": 0.6708860759493671,
+          "ndcg_at_10pct_count": 0.8208416954275672,
+          "observed_to_predicted": 1.039274402187578
+        },
+        "mlp": {
+          "poisson_deviance": 1.2753554544203962,
+          "count_mae": 0.956142358599108,
+          "precision_at_10pct_rate": 0.4936708860759494,
+          "ndcg_at_10pct_rate": 0.7048953181620716,
+          "precision_at_10pct_count": 0.6835443037974683,
+          "ndcg_at_10pct_count": 0.8052433696423221,
+          "observed_to_predicted": 0.9633186621138066
+        },
+        "mlp_no_mix": {
+          "poisson_deviance": 2.5339709584705794,
+          "count_mae": 1.3098249708357907,
+          "precision_at_10pct_rate": 0.21518987341772153,
+          "ndcg_at_10pct_rate": 0.18678561573092245,
+          "precision_at_10pct_count": 0.22784810126582278,
+          "ndcg_at_10pct_count": 0.31975754820620594,
+          "observed_to_predicted": 1.2318255950127233
+        },
+        "constant_rate": {
+          "poisson_deviance": 3.3546811287319453,
+          "count_mae": 1.4847559615218067,
+          "precision_at_10pct_rate": 0.10089399744572158,
+          "ndcg_at_10pct_rate": 0.12363300474987383,
+          "precision_at_10pct_count": 0.10126582278481013,
+          "ndcg_at_10pct_count": 0.16324805392860306,
+          "observed_to_predicted": 1.247870455426742
+        },
+        "volume": {
+          "poisson_deviance": 3.482664956120982,
+          "count_mae": 1.533372000004411,
+          "precision_at_10pct_rate": 0.012658227848101266,
+          "ndcg_at_10pct_rate": 0.026427202181129872,
+          "precision_at_10pct_count": 0.10126582278481013,
+          "ndcg_at_10pct_count": 0.12335359151525337,
+          "observed_to_predicted": 1.2192268434066378
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "n_train": 3521,
+      "n_test": 919,
+      "test_authorities": 40,
+      "test_ksi": 870,
+      "models": {
+        "glm": {
+          "poisson_deviance": 1.3734512689328426,
+          "count_mae": 0.8729735416148225,
+          "precision_at_10pct_rate": 0.45652173913043476,
+          "ndcg_at_10pct_rate": 0.4827013732927297,
+          "precision_at_10pct_count": 0.4891304347826087,
+          "ndcg_at_10pct_count": 0.7438000248218847,
+          "observed_to_predicted": 0.9580462647150688
+        },
+        "lightgbm": {
+          "poisson_deviance": 1.4048249717609445,
+          "count_mae": 0.8712623750746505,
+          "precision_at_10pct_rate": 0.44565217391304346,
+          "ndcg_at_10pct_rate": 0.4627910951925309,
+          "precision_at_10pct_count": 0.4782608695652174,
+          "ndcg_at_10pct_count": 0.729325325794901,
+          "observed_to_predicted": 0.9642395147993831
+        },
+        "mlp": {
+          "poisson_deviance": 1.3121942480675854,
+          "count_mae": 0.8510479586869708,
+          "precision_at_10pct_rate": 0.44565217391304346,
+          "ndcg_at_10pct_rate": 0.5351920074911324,
+          "precision_at_10pct_count": 0.4891304347826087,
+          "ndcg_at_10pct_count": 0.7576225483858104,
+          "observed_to_predicted": 0.9564610263911426
+        },
+        "mlp_no_mix": {
+          "poisson_deviance": 2.00437501648993,
+          "count_mae": 1.0942583818789937,
+          "precision_at_10pct_rate": 0.2608695652173913,
+          "ndcg_at_10pct_rate": 0.29049528647240674,
+          "precision_at_10pct_count": 0.25,
+          "ndcg_at_10pct_count": 0.3154863156069283,
+          "observed_to_predicted": 0.8839316842031165
+        },
+        "constant_rate": {
+          "poisson_deviance": 2.6507200460272897,
+          "count_mae": 1.2781419430755667,
+          "precision_at_10pct_rate": 0.10010881392818281,
+          "ndcg_at_10pct_rate": 0.1021737492099085,
+          "precision_at_10pct_count": 0.13043478260869565,
+          "ndcg_at_10pct_count": 0.1712886709694395,
+          "observed_to_predicted": 0.8689906199414293
+        },
+        "volume": {
+          "poisson_deviance": 2.731691062892201,
+          "count_mae": 1.3445826383774382,
+          "precision_at_10pct_rate": 0.0,
+          "ndcg_at_10pct_rate": 0.008807926732641278,
+          "precision_at_10pct_count": 0.05434782608695652,
+          "ndcg_at_10pct_count": 0.10452950249273661,
+          "observed_to_predicted": 0.8170017946274974
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "volume": {
+      "poisson_deviance": 2.814814235604578,
+      "count_mae": 1.3582046299328687,
+      "precision_at_10pct_rate": 0.0022522522522522522,
+      "ndcg_at_10pct_rate": 0.017869272537718806,
+      "precision_at_10pct_count": 0.05263371479587697,
+      "ndcg_at_10pct_count": 0.11484988160858813,
+      "observed_to_predicted": 0.9975655562502286
+    },
+    "constant_rate": {
+      "poisson_deviance": 2.800032244879948,
+      "count_mae": 1.3521372050398477,
+      "precision_at_10pct_rate": 0.08029978586723768,
+      "ndcg_at_10pct_rate": 0.11202081913346788,
+      "precision_at_10pct_count": 0.08795958120282445,
+      "ndcg_at_10pct_count": 0.163864266084431,
+      "observed_to_predicted": 0.997403289778677
+    },
+    "glm": {
+      "poisson_deviance": 1.3801828442737425,
+      "count_mae": 0.9319988176069529,
+      "precision_at_10pct_rate": 0.5067567567567568,
+      "ndcg_at_10pct_rate": 0.5683912162793522,
+      "precision_at_10pct_count": 0.5148121094067041,
+      "ndcg_at_10pct_count": 0.7259324853135299,
+      "observed_to_predicted": 0.9993888134117522
+    },
+    "lightgbm": {
+      "poisson_deviance": 1.3852917347545457,
+      "count_mae": 0.9239151160758894,
+      "precision_at_10pct_rate": 0.5315315315315315,
+      "ndcg_at_10pct_rate": 0.592439851358988,
+      "precision_at_10pct_count": 0.5133308984660335,
+      "ndcg_at_10pct_count": 0.7249474255982845,
+      "observed_to_predicted": 0.9972234329895076
+    },
+    "mlp": {
+      "poisson_deviance": 1.3174964622782566,
+      "count_mae": 0.8952762959868372,
+      "precision_at_10pct_rate": 0.5292792792792793,
+      "ndcg_at_10pct_rate": 0.6010073606187692,
+      "precision_at_10pct_count": 0.5438073208343479,
+      "ndcg_at_10pct_count": 0.7485155457712555,
+      "observed_to_predicted": 1.0022755482226384
+    },
+    "mlp_no_mix": {
+      "poisson_deviance": 2.049353148060835,
+      "count_mae": 1.1401983034027179,
+      "precision_at_10pct_rate": 0.22972972972972974,
+      "ndcg_at_10pct_rate": 0.22920453064023227,
+      "precision_at_10pct_count": 0.20183020858696538,
+      "ndcg_at_10pct_count": 0.29191214480519156,
+      "observed_to_predicted": 1.0093877554184902
+    }
+  },
+  "mlp_diagnostics": {
+    "all": {
+      "links": 4440,
+      "observed": 4826,
+      "predicted": 4815.043137147337,
+      "deviance": 1.3174964622782566,
+      "mae": 0.8952762959868372
+    },
+    "none_counted": {
+      "links": 2640,
+      "observed": 2347,
+      "predicted": 2400.3831341956625,
+      "deviance": 1.2227114218454955,
+      "mae": 0.7936019011119103
+    },
+    "some_counted": {
+      "links": 1800,
+      "observed": 2479,
+      "predicted": 2414.660002951675,
+      "deviance": 1.4565145215796396,
+      "mae": 1.044398741803397
+    },
+    "PA": {
+      "links": 3820,
+      "observed": 4561,
+      "predicted": 4565.948647837262,
+      "deviance": 1.3739760093818538,
+      "mae": 0.95905793752206
+    },
+    "TA": {
+      "links": 347,
+      "observed": 159,
+      "predicted": 154.29348032284017,
+      "deviance": 1.0171842278860512,
+      "mae": 0.527574256445118
+    },
+    "TM": {
+      "links": 260,
+      "observed": 99,
+      "predicted": 89.68142942515914,
+      "deviance": 0.9116223421843452,
+      "mae": 0.4671568047888208
+    },
+    "PM": {
+      "links": 13,
+      "observed": 7,
+      "predicted": 5.11957956207592,
+      "deviance": 0.8547077409529529,
+      "mae": 0.5304920473645169
+    }
+  },
+  "mean_across_folds": {
+    "volume": {
+      "poisson_deviance": 2.8453381525297923,
+      "count_mae": 1.366292208302319,
+      "precision_at_10pct_rate": 0.002531645569620253,
+      "ndcg_at_10pct_rate": 0.01725332956794532,
+      "precision_at_10pct_count": 0.05993515957718093,
+      "ndcg_at_10pct_count": 0.11386586873528906,
+      "observed_to_predicted": 1.0132500009733745
+    },
+    "constant_rate": {
+      "poisson_deviance": 2.8248861949625996,
+      "count_mae": 1.3584584627731384,
+      "precision_at_10pct_rate": 0.10068538585145774,
+      "ndcg_at_10pct_rate": 0.11896714073455965,
+      "precision_at_10pct_count": 0.09553593503726751,
+      "ndcg_at_10pct_count": 0.16103080254524196,
+      "observed_to_predicted": 1.0139777545345934
+    },
+    "glm": {
+      "poisson_deviance": 1.3834496145260413,
+      "count_mae": 0.9379575490207778,
+      "precision_at_10pct_rate": 0.4831338874584441,
+      "ndcg_at_10pct_rate": 0.5593957928447401,
+      "precision_at_10pct_count": 0.5228692160646845,
+      "ndcg_at_10pct_count": 0.7115170961383398,
+      "observed_to_predicted": 1.0013394723473281
+    },
+    "lightgbm": {
+      "poisson_deviance": 1.386950603671941,
+      "count_mae": 0.9287715261128717,
+      "precision_at_10pct_rate": 0.5115406052668219,
+      "ndcg_at_10pct_rate": 0.5939556205454177,
+      "precision_at_10pct_count": 0.525051628991949,
+      "ndcg_at_10pct_count": 0.7147522915740154,
+      "observed_to_predicted": 0.9975170229649158
+    },
+    "mlp": {
+      "poisson_deviance": 1.3182390867849656,
+      "count_mae": 0.9001410390172067,
+      "precision_at_10pct_rate": 0.4987699963055028,
+      "ndcg_at_10pct_rate": 0.5930993223194415,
+      "precision_at_10pct_count": 0.5369426453722739,
+      "ndcg_at_10pct_count": 0.7337824436021925,
+      "observed_to_predicted": 1.006621706034336
+    },
+    "mlp_no_mix": {
+      "poisson_deviance": 2.069730242171552,
+      "count_mae": 1.1476726576013576,
+      "precision_at_10pct_rate": 0.23070109459643406,
+      "ndcg_at_10pct_rate": 0.23346219339601965,
+      "precision_at_10pct_count": 0.20761391745213703,
+      "ndcg_at_10pct_count": 0.287026991116413,
+      "observed_to_predicted": 1.0203474867125
+    }
+  }
+}

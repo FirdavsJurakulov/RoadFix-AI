@@ -1,0 +1,38 @@
+[
+  {
+    "input": {
+      "aadf": 1303.406022,
+      "lengthKm": 1.2,
+      "category": "PA",
+      "goodsShare": 0.3722622874,
+      "busShare": 0.002210702343,
+      "motorcycleShare": 0.04335702116,
+      "cycleShare": 0.1347777396
+    },
+    "rate": 23.35112190246582
+  },
+  {
+    "input": {
+      "aadf": 19775.94434,
+      "lengthKm": 1.1,
+      "category": "PA",
+      "goodsShare": 0.1501786367,
+      "busShare": 0.001969370992,
+      "motorcycleShare": 0.006884505219,
+      "cycleShare": 0.001380227559
+    },
+    "rate": 4.075361728668213
+  },
+  {
+    "input": {
+      "aadf": 20097.625,
+      "lengthKm": 1.2,
+      "category": "PA",
+      "goodsShare": 0.1539874037,
+      "busShare": 0.004920288202,
+      "motorcycleShare": 0.007305905842,
+      "cycleShare": 0.001159638083
+    },
+    "rate": 4.08889102935791
+  }
+]
