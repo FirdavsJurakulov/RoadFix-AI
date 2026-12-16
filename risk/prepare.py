@@ -1,8 +1,7 @@
-﻿"""Build the screened major-road cohort using British National Grid metres."""
+"""Build the screened major-road cohort using British National Grid metres."""
 import calendar
 import hashlib
 import json
-import re
 import zipfile
 from pathlib import Path
 
@@ -22,14 +21,16 @@ CLASSES = {1: "M", 2: "A(M)", 3: "A"}
 COUNTS = ["all_motor_vehicles", "LGVs", "all_HGVs", "buses_and_coaches", "pedal_cycles", "two_wheeled_motor_vehicles"]
 
 
-def fetch_sources():
+def fetch_sources(years=YEARS):
     RAW.mkdir(exist_ok=True)
     urls = {"flow.zip": AADF}
-    for y in YEARS:
+    for y in years:
         urls[f"links-{y}.zip"] = LINKS.format(year=y)
         urls[f"collisions-{y}.csv"] = COLLISIONS.format(year=y)
     for line in (ROOT / "sources.sha256").read_text().splitlines():
         expected, name = line.split()
+        if name not in urls:
+            continue
         path = RAW / name
         if not path.exists():
             with requests.get(urls[name], stream=True, timeout=(15, 90)) as response:

@@ -1,0 +1,44 @@
+{
+  "test_year": 2025,
+  "stable_links": 4348,
+  "observed": 1647,
+  "predicted": 1581.8668684817692,
+  "join": {
+    "year": 2025,
+    "all_collisions": 101525,
+    "all_ksi": 26644,
+    "numbered_major_road_ksi_with_grid": 12220,
+    "mrdb_links": 17941,
+    "screened_links": 4524,
+    "matched_within_50_all_links": 4714,
+    "ambiguous_within_50": 502,
+    "matched_within_50_screened_links": 1672
+  },
+  "mlp": {
+    "poisson_deviance": 0.7885118248442967,
+    "count_mae": 0.42492498679313,
+    "precision_at_10pct_rate": 0.432183908045977,
+    "ndcg_at_10pct_rate": 0.5264789146260201,
+    "precision_at_10pct_count": 0.4782495804439377,
+    "ndcg_at_10pct_count": 0.6528092086728777,
+    "observed_to_predicted": 1.0411748503088276
+  },
+  "historical_smoothed": {
+    "poisson_deviance": 0.9221835327286049,
+    "count_mae": 0.4173013885902599,
+    "precision_at_10pct_rate": 0.39080459770114945,
+    "ndcg_at_10pct_rate": 0.4114602223129753,
+    "precision_at_10pct_count": 0.4242297583990373,
+    "ndcg_at_10pct_count": 0.6157308437664076,
+    "observed_to_predicted": 1.0441256408319919
+  },
+  "volume": {
+    "poisson_deviance": 1.3151483401308381,
+    "count_mae": 0.567501483630363,
+    "precision_at_10pct_rate": 0.004597701149425287,
+    "ndcg_at_10pct_rate": 0.013790650962827822,
+    "precision_at_10pct_count": 0.06184414679712485,
+    "ndcg_at_10pct_count": 0.09759405081785144,
+    "observed_to_predicted": 1.0471021197708845
+  }
+}
