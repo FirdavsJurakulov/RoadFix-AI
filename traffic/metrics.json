@@ -1,0 +1,169 @@
+{
+  "subset": "test ordinal 1,6,11,16,21,26,31,36 in sequence-name order",
+  "clips": 8,
+  "annotated_frames_per_clip": 500,
+  "inferred_frames_per_clip": 100,
+  "source_fps": 25,
+  "metrics": {
+    "light": {
+      "annotated": 47,
+      "predicted": 46,
+      "mae_per_clip": 0.375,
+      "weighted_absolute_percentage_error": 0.06382978723404255
+    },
+    "bus": {
+      "annotated": 5,
+      "predicted": 4,
+      "mae_per_clip": 0.125,
+      "weighted_absolute_percentage_error": 0.2
+    },
+    "other": {
+      "annotated": 1,
+      "predicted": 1,
+      "mae_per_clip": 0.0,
+      "weighted_absolute_percentage_error": 0.0
+    },
+    "total": {
+      "annotated": 53,
+      "predicted": 51,
+      "mae_per_clip": 0.5,
+      "weighted_absolute_percentage_error": 0.07547169811320754
+    }
+  },
+  "sequences": {
+    "MVI_39031": {
+      "ground_truth": {
+        "car": 8,
+        "van": 1
+      },
+      "conditions": {
+        "camera_state": "unstable",
+        "sence_weather": "sunny"
+      },
+      "predicted": {
+        "car": 9,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_39361": {
+      "ground_truth": {
+        "car": 2
+      },
+      "conditions": {
+        "camera_state": "unstable",
+        "sence_weather": "sunny"
+      },
+      "predicted": {
+        "car": 2,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40701": {
+      "ground_truth": {
+        "car": 9,
+        "others": 1,
+        "van": 2,
+        "bus": 1
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "cloudy"
+      },
+      "predicted": {
+        "car": 11,
+        "bus": 0,
+        "truck": 1,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40743": {
+      "ground_truth": {
+        "car": 10,
+        "bus": 3
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "night"
+      },
+      "predicted": {
+        "car": 11,
+        "bus": 3,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40772": {
+      "ground_truth": {
+        "car": 3
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "night"
+      },
+      "predicted": {
+        "car": 3,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40793": {
+      "ground_truth": {
+        "car": 4
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "night"
+      },
+      "predicted": {
+        "car": 3,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40855": {
+      "ground_truth": {
+        "car": 7,
+        "bus": 1
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "cloudy"
+      },
+      "predicted": {
+        "car": 6,
+        "bus": 1,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    },
+    "MVI_40901": {
+      "ground_truth": {
+        "car": 1
+      },
+      "conditions": {
+        "camera_state": "stable",
+        "sence_weather": "rainy"
+      },
+      "predicted": {
+        "car": 1,
+        "bus": 0,
+        "truck": 0,
+        "motorcycle": 0,
+        "bicycle": 0
+      }
+    }
+  }
+}
