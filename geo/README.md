@@ -1,0 +1,5 @@
+# Study-area cartography and facilities
+
+These two geographic extracts contain OpenStreetMap data, © OpenStreetMap contributors, under the Open Database Licence 1.0. The derived map JSON files are distributed under the same licence. Each file records its publisher download URL and SHA-256. The inputs are the 14 December 2026 Geofabrik Greater London and Uzbekistan extracts. [OpenStreetMap attribution and licence](https://www.openstreetmap.org/copyright) · [Geofabrik downloads](https://download.geofabrik.de/)
+
+Run `python -m pip install osmium shapely requests` and `python geo/build.py` from the repository root. The build keeps simplified street lines, selected park/water outlines, road labels and school/hospital reference points in the two study windows. The facility tally uses straight-line distance to a survey point. Mapped sites can be incomplete, duplicated or differently named. The tally measures nearby mapped amenities, not catchment size, accessibility or travel time. The numbered map symbols centre on DfT count points or Tashkent scenario points, rather than implying surveyed link boundaries.
