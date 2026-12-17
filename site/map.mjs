@@ -7,14 +7,16 @@ function svg(tag, attrs, text) {
 }
 export function drawMap(target,geo,segments,results,selected,zoom,onSelect) {
   target.replaceChildren();
-  const W=800,H=380;
+  const H=380;
+  const W=target.clientHeight?Math.round(H*target.clientWidth/target.clientHeight):800;
+  target.setAttribute('viewBox','0 0 '+W+' '+H);
   const lats=segments.map(s=>s.lat), lons=segments.map(s=>s.lon);
   const midLat=(Math.min(...lats)+Math.max(...lats))/2;
   const midLon=(Math.min(...lons)+Math.max(...lons))/2;
   const focus=segments.find(s=>s.id===selected);
   const centerLat=zoom>1?focus.lat:midLat,centerLon=zoom>1?focus.lon:midLon;
   const cos=Math.cos(centerLat*Math.PI/180);
-  const scale=zoom*Math.min(620/Math.max(0.014,(Math.max(...lons)-Math.min(...lons))*cos),255/Math.max(0.008,Math.max(...lats)-Math.min(...lats)));
+  const scale=zoom*Math.min(W*.78/Math.max(0.014,(Math.max(...lons)-Math.min(...lons))*cos),255/Math.max(0.008,Math.max(...lats)-Math.min(...lats)));
   const project=(lon,lat)=>[(lon-centerLon)*cos*scale+W/2,(centerLat-lat)*scale+H/2];
   const paths={};
   for(const [kind,pts] of geo.paths){
@@ -30,7 +32,7 @@ export function drawMap(target,geo,segments,results,selected,zoom,onSelect) {
   const positions=segments.map(s=>project(s.lon,s.lat)), labels=[];
   for(const [name,lon,lat] of geo.labels){
     const [x,y]=project(lon,lat);
-    if(x<45||x>750||y<18||y>360||positions.some(([p,q])=>Math.hypot(x-p,y-q)<35)||labels.some(([p,q])=>Math.abs(x-p)<145&&Math.abs(y-q)<45))continue;
+    if(x<45||x>W-42||y<18||y>360||positions.some(([p,q])=>Math.hypot(x-p,y-q)<35)||labels.some(([p,q])=>Math.abs(x-p)<145&&Math.abs(y-q)<45))continue;
     target.append(svg('text',{x,y,fill:'#b4c4b6','text-anchor':'middle','font-family':'Segoe UI, sans-serif','font-size':12,'paint-order':'stroke',stroke:'#263732','stroke-width':3},name));
     labels.push([x,y]);
   }

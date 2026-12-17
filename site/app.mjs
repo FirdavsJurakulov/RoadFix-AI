@@ -24,7 +24,8 @@ function changeView(){
   for(const el of document.querySelectorAll('.view'))el.hidden=el.id!==tab;
   for(const a of document.querySelectorAll('nav a')){a.classList.toggle('active',a.hash==='#'+tab);if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
 }
-window.addEventListener('hashchange',changeView);changeView();
+window.addEventListener('hashchange',()=>{changeView();if(results.length)render()});changeView();
+new ResizeObserver(()=>{if(results.length && !$('network').hidden)drawMap($('map'),geo,segments,sorted(),selected,zoom,selectSegment)}).observe($('map'));
 async function loadCity(next){
   const seq=++updateSequence;
   const data=await api('/api/city/'+next);if(seq!==updateSequence)return;
@@ -63,12 +64,12 @@ function render(){
   const carShare=Math.max(0,1-s.goodsShare-s.busShare-s.motorcycleShare-s.cycleShare);
   const parts=[['Cars/taxis',carShare,'#376e60'],['Goods',s.goodsShare,'#d47b52'],['Buses',s.busShare,'#7485a0'],['Motorcycles',s.motorcycleShare,'#c6a25e'],['Cycles',s.cycleShare,'#9dbdac']];
   const metric=(title,value,unit,body='')=>'<article class="metric"><h3>'+title+'</h3><strong>'+value+'</strong><small>'+unit+'</small>'+body+'</article>';
-  const riskBand=html(r.risk.band),uncertainty=Number.isFinite(r.risk.rateP10)?' · Bootstrap P10–P90 '+format(r.risk.rateP10,1)+'–'+format(r.risk.rateP90,1):'';
+  const riskBand='<span class="risk-'+html(r.risk.band)+'">'+html(r.risk.band)+'</span>',uncertainty=Number.isFinite(r.risk.rateP10)?' · Bootstrap P10–P90 '+format(r.risk.rateP10,1)+'–'+format(r.risk.rateP90,1):'';
   $('dossier').innerHTML='<div class="detailhead"><div><span class="eyebrow">Selected segment</span><h2>'+html(s.name)+'</h2><p>'+html(source(s))+'</p></div><button class="secondary" id="edit">Edit inputs</button></div><div class="metricgrid">'+
     metric('Matched KSI risk',format(r.risk.rate,1),'collisions / 100m motor vehicle-km','<p class="hint">'+riskBand+' reference band'+uncertainty+'</p>')+
     metric('Daily motor flow',format(s.aadf),'motor vehicles / day','<div class="mix">'+parts.map(([name,v,color])=>'<i title="'+name+' '+format(v*100,1)+'%" style="width:'+v*100+'%;background:'+color+'"></i>').join('')+'</div><details class="hint"><summary>Vehicle mix</summary>'+parts.map(([n,v])=>n+' '+format(v*100,1)+'%').join(' · ')+'</details>')+
     metric('Congestion proxy','LOS '+r.los,format(r.ratio,2)+' peak flow / capacity')+
-    metric('Pavement distress',s.distress==null?'Unsurveyed':format(s.distress,1)+'/100',s.distress==null?'Add a road photo to assess damage.':'Image area covered by detection boxes','<p><a href="#evidence">Survey evidence</a></p>')+'</div>'+
+    metric('Pavement distress',s.distress==null?'Unsurveyed':format(s.distress,1)+'/100',s.distress==null?'Add a road photo to assess damage.':html(s.pavementSource??'Operator-entered distress'),'<p><a href="#evidence">Survey evidence</a></p>')+'</div>'+
     '<div class="info"><b>Priority '+format(r.score,1)+'/100</b> · Missing-evidence range '+format(r.low,1)+'–'+format(r.high,1)+' · Evidence covers '+format(r.coverage*100)+'% of weight · '+format(r.facilities)+' mapped schools/hospitals within 500 m · Estimated works '+html(workspace.currency)+' '+format(r.cost)+'<br>'+
     'Expected annual matched KSI count '+format(r.risk.annualCount,3)+' · '+html(s.assumptions??'Engineering inputs supplied by operator.')+
     (r.risk.clippedFeatures?.length?' Model inputs clipped to training limits: '+html(r.risk.clippedFeatures.join(', '))+'.':'')+'</div>';
@@ -111,6 +112,7 @@ $('dialogForm').onsubmit=async e=>{
       const add=dialogMode==='add';
       const s=add?{id:crypto.randomUUID(),source:'Operator survey'}:{...active()};
       for(const [k,v] of form){s[k]=['name','category'].includes(k)?v.trim():v===''?null:Number(v)/(k.endsWith('Share')||k==='peakFraction'?100:1)}
+      if(add||s.distress!==active().distress)s.pavementSource=s.distress==null?null:'Operator-entered distress';
       if(add||s.aadf!==active().aadf||['goodsShare','cycleShare','motorcycleShare','busShare'].some(k=>Math.abs(s[k]-active()[k])>1e-6))s.flowSource='Operator estimate';
       s.assumptions='Engineering inputs edited by operator.';
       segments=add?[...segments,s]:segments.map(a=>a.id===s.id?s:a);selected=s.id;
@@ -119,8 +121,8 @@ $('dialogForm').onsubmit=async e=>{
   }catch(err){segments=prev;weights=oldWeights;selected=oldSelected;$('dialogError').textContent=err.message}
 };
 $('csv').onclick=()=>{
-  const header=['rank','segment','area','source','flow_source','priority','lower_if_missing','upper_if_missing','available_weight_fraction','main_reason','matched_ksi_per_100m_vkm','bootstrap_P10','bootstrap_P90','expected_annual_count','vehicles_day','length_km','los_proxy','pavement_index','facilities_500m','complaints','estimated_cost','currency',...Object.keys(weights).map(k=>'weight_'+k)];
-  const lines=sorted().map((r,i)=>{const s=segments.find(a=>a.id===r.id);return [i+1,s.name,city,s.source,s.flowSource,r.score,r.low,r.high,r.coverage,r.driver,r.risk.rate,r.risk.rateP10,r.risk.rateP90,r.risk.annualCount,s.aadf,s.lengthKm,r.los,s.distress,r.facilities,s.complaints,r.cost,workspace.currency,...Object.values(weights)]});
+  const header=['rank','segment','area','source','flow_source','priority','lower_if_missing','upper_if_missing','available_weight_fraction','main_reason','matched_ksi_per_100m_vkm','bootstrap_P10','bootstrap_P90','expected_annual_count','vehicles_day','length_km','los_proxy','pavement_index','pavement_source','facilities_500m','complaints','estimated_cost','currency',...Object.keys(weights).map(k=>'weight_'+k)];
+  const lines=sorted().map((r,i)=>{const s=segments.find(a=>a.id===r.id);return [i+1,s.name,city,s.source,s.flowSource,r.score,r.low,r.high,r.coverage,r.driver,r.risk.rate,r.risk.rateP10,r.risk.rateP90,r.risk.annualCount,s.aadf,s.lengthKm,r.los,s.distress,s.pavementSource,r.facilities,s.complaints,r.cost,workspace.currency,...Object.values(weights)]});
   const cell=v=>'"'+String(typeof v==='string'&&/^[=+@\-\t\r]/.test(v)?"'"+v:v??'').replaceAll('"','""')+'"';
   const url=URL.createObjectURL(new Blob(['\uFEFF'+[header,...lines].map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='roadfix-'+city+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 };
@@ -131,7 +133,7 @@ async function runtime(){
   }).catch(e=>{runtimePromise=null;throw e});
   return runtimePromise;
 }
-async function analyse(kind,form,file){
+async function analyse(kind,form,file,example=false){
   const traffic=kind==='traffic',target=$(traffic?'trafficResult':'photoResult'),id=selected,area=city;
   const btn=form.querySelector('button');btn.disabled=true;
   target.textContent='Loading model and processing on this device…';
@@ -149,7 +151,7 @@ async function analyse(kind,form,file){
       const {analyzePavement}=await import('/pavement/browser.mjs');
       const result=await analyzePavement(file,{modelUrl:'/pavement/damage.onnx',ort});image=result.summaryFrame;
       summary=result.boxes.length+' detections · '+Object.entries(result.counts).map(([k,n])=>k+' '+n).join(' · ')+' · Box coverage '+format(result.distress,1)+'%.';
-      if(result.boxes.length)changes={distress:result.distress}; else summary+=' No confirmed damage estimate. Inspect the surface manually.';
+      if(result.boxes.length)changes={distress:result.distress,pavementSource:example?'RDD2022 example photo':'Operator photo candidates'}; else summary+=' No confirmed damage estimate. Inspect the surface manually.';
     }
     const p=document.createElement('p');p.textContent=summary;target.replaceChildren(p);
     if(image){const img=new Image();img.src=image;img.alt='Detection diagram. Original camera pixels have been omitted.';target.append(img)}
@@ -170,7 +172,7 @@ async function start(){
   await loadCity('london');
   for(const [id,type,url,title] of [['photoForm','photo','/pavement/field-sample.jpg','Try example photo'],['trafficForm','traffic','/traffic/examples/us101.mp4','Try example video']]){
     const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=title;$(id).append(button);
-    button.onclick=async()=>{try{const res=await fetch(url);if(!res.ok)throw new Error('Example unavailable');if(type==='traffic'){$(id).elements.axis.value='vertical';$(id).elements.line.value='50'}await analyse(type,$(id),await res.blob())}catch(e){message(e.message)}};
+    button.onclick=async()=>{try{const res=await fetch(url);if(!res.ok)throw new Error('Example unavailable');if(type==='traffic'){$(id).elements.axis.value='vertical';$(id).elements.line.value='50'}await analyse(type,$(id),await res.blob(),true)}catch(e){message(e.message)}};
   }
 }
 start().catch(e=>message(e.message));
