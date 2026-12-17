@@ -1,11 +1,29 @@
-import {drawMap} from './map.mjs';
+import {createStreetMap} from './map.mjs';
+import {createClipStore,exampleVideo,format,html,labels,renderBreakdown,renderClip} from './street.mjs';
 
 const $=id=>document.getElementById(id);
-const html=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const format=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('en-GB',{maximumFractionDigits:d}):'—';
-const labels={safety:'Safety',congestion:'Congestion',pavement:'Pavement',connectivity:'Connectivity',demand:'Demand'};
 const storageKey='roadfix-surveys-v1';
-let workspace, geo, city='london', segments=[], results=[], selected, zoom=1, dialogMode, updateSequence=0, weights;
+let workspace, geo, city='london', segments=[], results=[], selected, dialogMode, updateSequence=0, weights;
+let showExample=false;
+const clips=createClipStore();
+const streetMap=createStreetMap($('map'),{
+  onSelect:id=>selectSegment(id,{inspect:true}),
+  onImageryStatus:text=>{
+    $('imageryStatus').textContent=text;
+    $('imageryStatus').hidden=!text;
+  }
+});
+for (const layer of ['streets','satellite']) {
+  $(layer+'Layer').onclick=()=>{
+    $('streetsLayer').setAttribute('aria-pressed',layer==='streets');
+    $('satelliteLayer').setAttribute('aria-pressed',layer==='satellite');
+    $('satelliteCredit').hidden=layer!=='satellite';
+    streetMap.setLayer(layer);
+  };
+}
+$('zoomIn').onclick=()=>streetMap.zoomIn();
+$('zoomOut').onclick=()=>streetMap.zoomOut();
+$('fit').onclick=()=>streetMap.fit();
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(storageKey))??{}}catch{}
 function message(text){$('status').textContent=text;$('status').hidden=!text}
@@ -23,14 +41,15 @@ function changeView(){
   const tab=['network','evidence','study'].includes(location.hash.slice(1))?location.hash.slice(1):'network';
   for(const el of document.querySelectorAll('.view'))el.hidden=el.id!==tab;
   for(const a of document.querySelectorAll('nav a')){a.classList.toggle('active',a.hash==='#'+tab);if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(tab!=='network')$('streetVideo').querySelector('video')?.pause();
 }
-window.addEventListener('hashchange',()=>{changeView();if(results.length)render()});changeView();
-new ResizeObserver(()=>{if(results.length && !$('network').hidden)drawMap($('map'),geo,segments,sorted(),selected,zoom,selectSegment)}).observe($('map'));
+window.addEventListener('hashchange',changeView);
+changeView();
 async function loadCity(next){
   const seq=++updateSequence;
   const data=await api('/api/city/'+next);if(seq!==updateSequence)return;
   city=next;geo=data.geo;workspace=data;weights=saved[city]?.weights??data.weights;
-  segments=saved[city]?.segments??data.segments;selected=null;zoom=1;
+  segments=saved[city]?.segments??data.segments;selected=null;showExample=false;
   try{await refresh()}catch(err){
     if(!saved[city])throw err;
     weights=data.weights;segments=data.segments;await refresh();message('The saved survey could not be read. The study-area examples are displayed.');
@@ -43,7 +62,29 @@ async function refresh(){
   results=rows;if(!active())selected=rows[0].id;
   render();
 }
-function selectSegment(id){selected=id;render()}
+function selectSegment(id,{inspect=false,reveal=false}={}){
+  if (!results.some(row=>row.id===id)) return;
+  if (selected!==id) showExample=false;
+  selected=id;
+  render();
+  if (reveal) streetMap.showSegment(active());
+  const heading=$('streetTitle');
+  if (inspect && heading.getBoundingClientRect().bottom>window.innerHeight-80) {
+    heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+}
+let lastClipState;
+function drawClip(){
+  const segment=active();
+  const clip=clips.get(city,selected);
+  if(lastClipState?.segment===segment&&lastClipState.clip===clip&&lastClipState.showExample===showExample) return;
+  lastClipState={segment,clip,showExample};
+  renderClip($('streetVideo'),{segment,clip,previewExample:showExample,
+    attach:file=>{clips.attach(city,selected,file);showExample=false;$('analyseAttached').hidden=false;drawClip()},
+    remove:()=>{clips.remove(city,selected);showExample=false;$('analyseAttached').hidden=true;drawClip()},
+    toggleExample:()=>{showExample=!showExample;drawClip()}
+  });
+}
 function sorted(){
   const arr=[...results];
   if($('order').value==='cost')arr.sort((a,b)=>a.cost-b.cost);
@@ -53,32 +94,37 @@ function sorted(){
 function render(){
   const s=active(),r=results.find(r=>r.id===selected);
   const rows=sorted();
-  $('city').value=city;$('mapcount').textContent=segments.length+' segments';
+  $('city').value=city;$('mapcount').textContent=segments.length+' segments · Select a highlighted street';
   $('listcount').textContent=city==='london'?'London survey':'Illustrative Tashkent survey';
   $('ranking').innerHTML=rows.map((row,i)=>{
     const seg=segments.find(s=>s.id===row.id);
     return '<button class="rankrow '+(seg.id===selected?'selected':'')+'" data-id="'+html(seg.id)+'" aria-pressed="'+(seg.id===selected)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span><span class="rname">'+html(seg.name)+'</span><span class="meta">'+html(labels[row.driver]??'No evidence')+' · '+format(seg.lengthKm,2)+' km</span></span><span class="score">'+format(row.score)+'</span></button>';
   }).join('');
-  drawMap($('map'),geo,segments,rows,selected,zoom,selectSegment);
+  streetMap.setData(geo,segments,results,selected);
   $('evidenceSegment').innerHTML=segments.map(a=>'<option value="'+html(a.id)+'">'+html(a.name)+'</option>').join('');$('evidenceSegment').value=selected;
+  $('analyseAttached').hidden=!clips.get(city,selected);
+  $('streetInspection').hidden=false;
+  $('streetTitle').textContent=s.name;
+  $('streetMeta').textContent=source(s);
+  renderBreakdown($('priorityBreakdown'),r,weights,results.indexOf(r)+1,results.length);
+  drawClip();
   const carShare=Math.max(0,1-s.goodsShare-s.busShare-s.motorcycleShare-s.cycleShare);
   const parts=[['Cars/taxis',carShare,'#376e60'],['Goods',s.goodsShare,'#d47b52'],['Buses',s.busShare,'#7485a0'],['Motorcycles',s.motorcycleShare,'#c6a25e'],['Cycles',s.cycleShare,'#9dbdac']];
   const metric=(title,value,unit,body='')=>'<article class="metric"><h3>'+title+'</h3><strong>'+value+'</strong><small>'+unit+'</small>'+body+'</article>';
   const riskBand='<span class="risk-'+html(r.risk.band)+'">'+html(r.risk.band)+'</span>',uncertainty=Number.isFinite(r.risk.rateP10)?' · Bootstrap P10–P90 '+format(r.risk.rateP10,1)+'–'+format(r.risk.rateP90,1):'';
-  $('dossier').innerHTML='<div class="detailhead"><div><span class="eyebrow">Selected segment</span><h2>'+html(s.name)+'</h2><p>'+html(source(s))+'</p></div><button class="secondary" id="edit">Edit inputs</button></div><div class="metricgrid">'+
+  $('dossier').innerHTML='<div class="metricgrid">'+
     metric('Matched KSI risk',format(r.risk.rate,1),'collisions / 100m motor vehicle-km','<p class="hint">'+riskBand+' reference band'+uncertainty+'</p>')+
     metric('Daily motor flow',format(s.aadf),'motor vehicles / day','<div class="mix">'+parts.map(([name,v,color])=>'<i title="'+name+' '+format(v*100,1)+'%" style="width:'+v*100+'%;background:'+color+'"></i>').join('')+'</div><details class="hint"><summary>Vehicle mix</summary>'+parts.map(([n,v])=>n+' '+format(v*100,1)+'%').join(' · ')+'</details>')+
     metric('Congestion proxy','LOS '+r.los,format(r.ratio,2)+' peak flow / capacity')+
     metric('Pavement distress',s.distress==null?'Unsurveyed':format(s.distress,1)+'/100',s.distress==null?'Add a road photo to assess damage.':html(s.pavementSource??'Operator-entered distress'),'<p><a href="#evidence">Survey evidence</a></p>')+'</div>'+
-    '<div class="info"><b>Priority '+format(r.score,1)+'/100</b> · Missing-evidence range '+format(r.low,1)+'–'+format(r.high,1)+' · Evidence covers '+format(r.coverage*100)+'% of weight · '+format(r.facilities)+' mapped schools/hospitals within 500 m · Estimated works '+html(workspace.currency)+' '+format(r.cost)+'<br>'+
+    '<div class="info">'+format(r.facilities)+' mapped schools/hospitals within 500 m · Estimated works '+html(workspace.currency)+' '+format(r.cost)+'<br>'+
     'Expected annual matched KSI count '+format(r.risk.annualCount,3)+' · '+html(s.assumptions??'Engineering inputs supplied by operator.')+
     (r.risk.clippedFeatures?.length?' Model inputs clipped to training limits: '+html(r.risk.clippedFeatures.join(', '))+'.':'')+'</div>';
   $('edit').onclick=()=>openEditor(false);
 }
-$('ranking').onclick=e=>{const button=e.target.closest('[data-id]');if(button)selectSegment(button.dataset.id)};
+$('ranking').onclick=e=>{const button=e.target.closest('[data-id]');if(button)selectSegment(button.dataset.id,{reveal:true})};
 $('order').onchange=render;$('evidenceSegment').onchange=e=>selectSegment(e.target.value);
 $('city').onchange=e=>loadCity(e.target.value).catch(err=>message(err.message));
-$('zoomIn').onclick=()=>{zoom=Math.min(6,zoom*1.5);render()};$('zoomOut').onclick=()=>{zoom=Math.max(.6,zoom/1.5);render()};$('fit').onclick=()=>{zoom=1;render()};
 function field(key,label,value,min,max,step='any',optional=false){
   return '<label>'+label+'<input type="number" name="'+key+'" value="'+html(value)+'" min="'+min+'" max="'+max+'" step="'+step+'" '+(optional?'':'required')+'></label>';
 }
@@ -128,14 +174,17 @@ $('csv').onclick=()=>{
 };
 let runtimePromise;
 async function runtime(){
-  runtimePromise??=import('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.mjs').then(ort=>{
-    ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';return ort;
+  runtimePromise??=import('/vendor/ort/ort.wasm.min.mjs').then(ort=>{
+    ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=location.origin+'/vendor/ort/';return ort;
   }).catch(e=>{runtimePromise=null;throw e});
   return runtimePromise;
 }
 async function analyse(kind,form,file,example=false){
   const traffic=kind==='traffic',target=$(traffic?'trafficResult':'photoResult'),id=selected,area=city;
-  const btn=form.querySelector('button');btn.disabled=true;
+  const previousClip=clips.get(area,id);
+  const actions=[...form.querySelectorAll('button')];
+  if(actions[0].disabled) return;
+  actions.forEach(button=>{button.disabled=true});
   target.textContent='Loading model and processing on this device…';
   try{
     const ort=await runtime();
@@ -147,6 +196,10 @@ async function analyse(kind,form,file,example=false){
       const c=result.counts,total=Object.values(c).reduce((a,b)=>a+b,0);image=result.summaryFrame;
       summary=Object.entries(c).map(([k,v])=>k+' '+v).join(' · ')+' across '+format(result.durationSeconds,1)+' s. '+format(result.vehiclesPerHour)+' motor vehicles/h.';
       if(total && result.vehiclesPerHour>0)changes={aadf:Math.round(result.vehiclesPerHour*Number(data.get('hours'))),busShare:c.bus/total,goodsShare:c.truck/total,cycleShare:c.bicycle/total,motorcycleShare:c.motorcycle/total,flowSource:'Camera crossings × '+data.get('hours')+' equivalent hours'};
+      if(!example&&clips.get(area,id)===previousClip){
+        clips.attach(area,id,file,{summary,image});
+        if(area===city&&id===selected){$('analyseAttached').hidden=false;drawClip()}
+      }
     }else{
       const {analyzePavement}=await import('/pavement/browser.mjs');
       const result=await analyzePavement(file,{modelUrl:'/pavement/damage.onnx',ort});image=result.summaryFrame;
@@ -155,22 +208,27 @@ async function analyse(kind,form,file,example=false){
     }
     const p=document.createElement('p');p.textContent=summary;target.replaceChildren(p);
     if(image){const img=new Image();img.src=image;img.alt='Detection diagram. Original camera pixels have been omitted.';target.append(img)}
-    if(changes){const apply=document.createElement('button');apply.className='secondary';apply.textContent='Apply to '+(savedName(area,id)??id);target.append(apply);
+    if(example) p.append(' Demonstration result.');
+    else if(changes){const apply=document.createElement('button');apply.className='secondary';apply.textContent='Apply to '+(savedName(area,id)??id);target.append(apply);
       apply.onclick=async()=>{
         if(area!==city){message('Return to the original study area to apply this observation.');return}
         const before=segments;segments=segments.map(s=>s.id===id?{...s,...changes}:s);
         try{await refresh();persist();apply.textContent='Applied to segment';apply.disabled=true}catch(err){segments=before;message(err.message)}
       };
     }else if(traffic) p.append(' No motor flow estimate is available for this sample.');
-  }catch(err){target.textContent='Analysis could not finish. '+err.message}finally{btn.disabled=false}
+  }catch(err){target.textContent='Analysis could not finish. '+err.message}finally{actions.forEach(button=>{button.disabled=false})}
 }
 function savedName(area,id){return (area===city?segments:saved[area]?.segments)?.find(s=>s.id===id)?.name}
 for(const [formId,type,key] of [['trafficForm','traffic','clip'],['photoForm','photo','photo']]){
   $(formId).onsubmit=e=>{e.preventDefault();analyse(type,e.target,new FormData(e.target).get(key))};
 }
+$('analyseAttached').onclick=()=>{
+  const clip=clips.get(city,selected);
+  if(clip)analyse('traffic',$('trafficForm'),clip.file);
+};
 async function start(){
   await loadCity('london');
-  for(const [id,type,url,title] of [['photoForm','photo','/pavement/field-sample.jpg','Try example photo'],['trafficForm','traffic','/traffic/examples/us101.mp4','Try example video']]){
+  for(const [id,type,url,title] of [['photoForm','photo','/pavement/field-sample.jpg','Try example photo'],['trafficForm','traffic',exampleVideo,'Try example video']]){
     const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=title;$(id).append(button);
     button.onclick=async()=>{try{const res=await fetch(url);if(!res.ok)throw new Error('Example unavailable');if(type==='traffic'){$(id).elements.axis.value='vertical';$(id).elements.line.value='50'}await analyse(type,$(id),await res.blob(),true)}catch(e){message(e.message)}};
   }

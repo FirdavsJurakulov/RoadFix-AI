@@ -1,36 +1,52 @@
-function json(data,status=200) {
-  return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
+import {readFile} from 'node:fs/promises';
+import {predictRisk} from '../risk/inference.mjs';
+import {defaultWeights, rankSegments} from './scoring.mjs';
+import {makePresets} from './presets.mjs';
+
+const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+const [londonMap, tashkentMap, riskModel, londonSegments] = await Promise.all([
+  load('../geo/london.json'), load('../geo/tashkent.json'), load('../risk/model.json'), load('../risk/examples.json')
+]);
+const maps = {london: londonMap, tashkent: tashkentMap};
+const targets = [[69.265,41.312],[69.238,41.315],[69.278,41.30],[69.287,41.326],[69.249,41.298],[69.29,41.31]];
+const used = new Set();
+const scenarios = targets.map(([x,y]) => {
+  const distance = ([,lon,lat]) => Math.hypot((lon-x)*.75,lat-y);
+  const candidates = tashkentMap.labels.filter(([name]) => !used.has(name) && !/(river|canal|канал|kanal)/i.test(name));
+  const [name,lon,lat] = candidates.sort((a,b) => distance(a)-distance(b))[0];
+  used.add(name);
+  return {name,lat,lon};
+});
+const presets = makePresets(londonSegments, scenarios);
+
+function json(res, data, status = 200) {
+  res.writeHead(status, {'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store'});
+  res.end(JSON.stringify(data));
 }
-const contentTypes={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8',pdf:'application/pdf',jpg:'image/jpeg',mp4:'video/mp4',onnx:'application/octet-stream'};
-export default {
-  async fetch(request,env){
-    const url=new URL(request.url),path=url.pathname;
-    if(path.startsWith('/api/city/')&&request.method==='GET'){
-      const area=path.slice('/api/city/'.length);
-      if(!Object.hasOwn(presets,area))return json({error:'Unknown study area.'},404);
-      return json({segments:presets[area],geo:maps[area],weights:defaultWeights,currency:area==='london'?'GBP':'UZS'});
-    }
-    if(path==='/api/rank'&&request.method==='POST'){
-      try{
-        if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'Use application/json.'},415);
-        const raw=await request.text();if(raw.length>220000)return json({error:'Survey exceeds the workspace limit.'},413);
-        const {city,segments,weights}=JSON.parse(raw);
-        if(!Object.hasOwn(presets,city))return json({error:'Unknown study area.'},400);
-        return json(rankSegments(segments,weights,maps[city],riskModel,predictRisk));
-      }catch(e){return json({error:e.message},400)}
-    }
-    if(request.method!=='GET'&&request.method!=='HEAD')return json({error:'Method unavailable.'},405);
-    const name=path==='/'?'/index.html':path;
-    if(Object.hasOwn(textFiles,name)){
-      return new Response(request.method==='HEAD'?null:textFiles[name],{headers:{'Content-Type':contentTypes[name.split('.').pop()],'X-Content-Type-Options':'nosniff'}});
-    }
-    if(Object.hasOwn(binaryFiles,name)){
-      const headers={'Content-Type':contentTypes[name.split('.').pop()],'Cache-Control':'public,max-age=3600'};
-      if(env?.localAsset)return env.localAsset(name,headers);
-      const r=await fetch(binaryFiles[name],{headers:{'User-Agent':'RoadFix-AI'}});
-      if(!r.ok)return json({error:'The model or study asset is temporarily unavailable.'},502);
-      return new Response(request.method==='HEAD'?null:r.body,{headers});
-    }
-    return json({error:'Resource not found.'},404);
+
+export async function handleApi(req, res, path) {
+  if (path.startsWith('/api/city/') && req.method === 'GET') {
+    const city = path.slice('/api/city/'.length);
+    if (!Object.hasOwn(presets,city)) return json(res,{error:'Unknown study area.'},404);
+    return json(res,{segments:presets[city],geo:maps[city],weights:defaultWeights,currency:city==='london'?'GBP':'UZS'});
   }
-};
+  if (path !== '/api/rank' || req.method !== 'POST') return json(res,{error:'API route unavailable.'},404);
+  if (!req.headers['content-type']?.startsWith('application/json')) return json(res,{error:'Use application/json.'},415);
+  try {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of req.iterator({destroyOnReturn:false})) {
+      size += chunk.length;
+      if (size > 220000) {
+        req.resume();
+        return json(res,{error:'Survey exceeds the workspace limit.'},413);
+      }
+      chunks.push(chunk);
+    }
+    const {city,segments,weights} = JSON.parse(Buffer.concat(chunks).toString());
+    if (!Object.hasOwn(presets,city)) return json(res,{error:'Unknown study area.'},400);
+    return json(res,rankSegments(segments,weights,maps[city],riskModel,predictRisk));
+  } catch (error) {
+    return json(res,{error:error.message},400);
+  }
+}
