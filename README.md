@@ -1,4 +1,4 @@
-# RoadFix AI
+﻿# RoadFix AI
 
 RoadFix AI helps transport engineers choose which street segments to inspect first. It combines traffic video, road photographs, a trained road-safety model and transparent priority weights. The Central London preset contains ten DfT traffic examples. The Tashkent preset uses OpenStreetMap locations with illustrative engineering and traffic inputs.
 
