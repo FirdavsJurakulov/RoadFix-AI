@@ -2,18 +2,23 @@
 
 RoadFix AI helps transport engineers choose which street segments to inspect first. It combines traffic video, road photographs, a trained road-safety model and transparent priority weights. The Central London preset contains ten DfT traffic examples. The Tashkent preset uses OpenStreetMap locations with illustrative engineering and traffic inputs.
 
-[Open the hosted RoadFix AI website](https://roadfix-ai-webster.amusedarmadillo16.chatgpt.site)
+## Run locally
 
-## Run the website locally
-
-Install Node.js 22+ and Git, clone the repository, then run these commands from its root.
+Install Node.js 22 or newer. From the repository root run:
 
 ```sh
-node site/build.mjs
-node site/serve.mjs
+npm ci
+npm start
 ```
 
-Open http://127.0.0.1:8080. Use **Network** to inspect or edit segments, tune the five priority weights and export CSV. Use **Evidence** to analyse a local traffic clip or road photo, or try the included examples. The camera counter needs a stationary view and a screen line spanning observed lanes. Review the outputs before applying them to the selected segment. The browser loads ONNX Runtime Web from a version-pinned CDN on first use. Neither the video nor photo is uploaded. **Study** links to the academic PDF.
+Open **http://127.0.0.1:8080**. The app runs directly from the checkout. Its server, map library, model weights, browser inference runtime and report are served locally. The optional satellite layer needs an internet connection for [Esri World Imagery](https://doc.arcgis.com/en/data-appliance/latest/imagery-elevation/world-imagery.htm). The Streets layer uses the included OpenStreetMap extract.
+
+- **Network**. Drag the map to pan. Use the controls to zoom and fit the survey points. Switch between Streets and Satellite without losing your position. Click a highlighted street, numbered marker or ranked row to open its score breakdown, evidence and estimated cost. Road highlights show the vicinity of each survey point.
+- **Street footage**. Attach a traffic clip to the selected street and play or seek through it in the detail panel. Each clip stays in the current browser tab. London and Tashkent presets have no bundled street-specific footage. The separately labelled FHWA example demonstrates playback.
+- **Evidence**. Analyse the attached clip, choose another local video, or process a road photo. Review and apply the survey results to update the ranking. Raw imagery stays in the browser.
+- **Study**. Read the methodology and download the academic report.
+
+Run `npm test` to verify the local API, video seeking, risk-model output and tracker.
 
 ## Research and reproduction
 
