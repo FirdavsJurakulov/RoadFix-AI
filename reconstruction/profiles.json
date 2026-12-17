@@ -1,0 +1,654 @@
+{
+  "dft-6120": {
+    "lat": 51.506221,
+    "lon": -0.144088571,
+    "way": {
+      "id": 4370887,
+      "name": "Piccadilly",
+      "highway": "primary",
+      "metres": 8,
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "20 mph",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 9966771333,
+        "metres": 37
+      },
+      {
+        "id": 9966771332,
+        "metres": 44
+      },
+      {
+        "id": 25257765,
+        "metres": 47
+      },
+      {
+        "id": 9966771330,
+        "metres": 60
+      },
+      {
+        "id": 9966771335,
+        "metres": 60
+      },
+      {
+        "id": 9966771329,
+        "metres": 61
+      }
+    ],
+    "matched": {
+      "events": 9,
+      "years": "2022–24",
+      "exposure": 0.398789712
+    }
+  },
+  "dft-6426": {
+    "lat": 51.51422052,
+    "lon": -0.149528304,
+    "way": {
+      "id": 204726687,
+      "name": "Oxford Street",
+      "highway": "pedestrian",
+      "metres": 14,
+      "tags": {
+        "oneway": "yes",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 4338861690,
+        "metres": 28
+      },
+      {
+        "id": 11596538340,
+        "metres": 42
+      },
+      {
+        "id": 2412375915,
+        "metres": 114
+      }
+    ],
+    "matched": {
+      "events": 15,
+      "years": "2022–24",
+      "exposure": 0.07211692
+    }
+  },
+  "dft-6751": {
+    "lat": 51.51295683,
+    "lon": -0.104181143,
+    "way": {
+      "id": 416965843,
+      "name": "New Bridge Street",
+      "highway": "primary",
+      "metres": 0,
+      "tags": {
+        "maxspeed": "20 mph",
+        "cycleway:left": "separate",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 6327615075,
+        "metres": 14
+      },
+      {
+        "id": 6327615073,
+        "metres": 17
+      },
+      {
+        "id": 6327615074,
+        "metres": 33
+      },
+      {
+        "id": 6327615076,
+        "metres": 36
+      },
+      {
+        "id": 6327615077,
+        "metres": 36
+      },
+      {
+        "id": 8620105239,
+        "metres": 99
+      },
+      {
+        "id": 1214922426,
+        "metres": 102
+      },
+      {
+        "id": 8620105242,
+        "metres": 107
+      },
+      {
+        "id": 5055364608,
+        "metres": 114
+      },
+      {
+        "id": 5880186828,
+        "metres": 117
+      },
+      {
+        "id": 8620105241,
+        "metres": 118
+      },
+      {
+        "id": 5880186831,
+        "metres": 119
+      }
+    ],
+    "matched": {
+      "events": 6,
+      "years": "2022–24",
+      "exposure": 0.12132654
+    }
+  },
+  "dft-7603": {
+    "lat": 51.49727725,
+    "lon": -0.125679453,
+    "way": {
+      "id": 1240913109,
+      "name": "Millbank",
+      "highway": "primary",
+      "metres": 1,
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "20 mph",
+        "cycleway:left": "share_busway",
+        "cycleway:right": "separate",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [],
+    "matched": {
+      "events": 3,
+      "years": "2022–24",
+      "exposure": 0.098247961
+    }
+  },
+  "dft-16108": {
+    "lat": 51.51019089,
+    "lon": -0.122310187,
+    "way": {
+      "id": 200596450,
+      "name": "Strand",
+      "highway": "primary",
+      "metres": 3,
+      "tags": {
+        "lanes": "2",
+        "oneway": "yes",
+        "maxspeed": "20 mph",
+        "cycleway:left": "share_busway",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 1947276620,
+        "metres": 59
+      },
+      {
+        "id": 7283823188,
+        "metres": 71
+      },
+      {
+        "id": 4350208170,
+        "metres": 90
+      },
+      {
+        "id": 4350208168,
+        "metres": 97
+      },
+      {
+        "id": 4350208169,
+        "metres": 99
+      },
+      {
+        "id": 7283808384,
+        "metres": 106
+      }
+    ],
+    "matched": {
+      "events": 10,
+      "years": "2022–24",
+      "exposure": 0.104666268
+    }
+  },
+  "dft-16841": {
+    "lat": 51.49662056,
+    "lon": -0.102179655,
+    "way": {
+      "id": 967715645,
+      "name": "London Road",
+      "highway": "primary",
+      "metres": 3,
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "20 mph",
+        "cycleway:left": "share_busway",
+        "cycleway:right": "share_busway",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 6470979016,
+        "metres": 37
+      },
+      {
+        "id": 6470979019,
+        "metres": 47
+      },
+      {
+        "id": 2453363734,
+        "metres": 51
+      },
+      {
+        "id": 6470979018,
+        "metres": 54
+      },
+      {
+        "id": 8952789997,
+        "metres": 117
+      }
+    ],
+    "matched": {
+      "events": 4,
+      "years": "2022–24",
+      "exposure": 0.045552592
+    }
+  },
+  "dft-17691": {
+    "lat": 51.51207231,
+    "lon": -0.131442002,
+    "way": {
+      "id": 1094661232,
+      "name": "Shaftesbury Avenue",
+      "highway": "primary",
+      "metres": 14,
+      "tags": {
+        "oneway": "no",
+        "maxspeed": "20 mph",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 12115267719,
+        "metres": 14
+      },
+      {
+        "id": 12115267720,
+        "metres": 19
+      },
+      {
+        "id": 8843596279,
+        "metres": 54
+      },
+      {
+        "id": 8843596278,
+        "metres": 75
+      },
+      {
+        "id": 8843596280,
+        "metres": 89
+      },
+      {
+        "id": 8843596277,
+        "metres": 114
+      }
+    ],
+    "matched": {
+      "events": 14,
+      "years": "2022–24",
+      "exposure": 0.084451095
+    }
+  },
+  "dft-17917": {
+    "lat": 51.49883576,
+    "lon": -0.143380211,
+    "way": {
+      "id": 1069339267,
+      "name": "Buckingham Palace Road",
+      "highway": "primary",
+      "metres": 1,
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "20 mph",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 7203615376,
+        "metres": 22
+      },
+      {
+        "id": 7203615374,
+        "metres": 41
+      },
+      {
+        "id": 7203617876,
+        "metres": 53
+      },
+      {
+        "id": 7203581981,
+        "metres": 68
+      },
+      {
+        "id": 2213529585,
+        "metres": 86
+      },
+      {
+        "id": 2213529577,
+        "metres": 92
+      }
+    ],
+    "matched": {
+      "events": 0,
+      "years": "2022–24",
+      "exposure": 0.029583297
+    }
+  },
+  "dft-18468": {
+    "lat": 51.51104949,
+    "lon": -0.10858384,
+    "way": {
+      "id": 861186844,
+      "name": "Victoria Embankment",
+      "highway": "primary",
+      "metres": 1,
+      "tags": {
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "cycleway:left": "separate",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 8179379578,
+        "metres": 21
+      },
+      {
+        "id": 8179379577,
+        "metres": 25
+      },
+      {
+        "id": 6327557047,
+        "metres": 29
+      },
+      {
+        "id": 5507977824,
+        "metres": 41
+      },
+      {
+        "id": 5507977825,
+        "metres": 41
+      },
+      {
+        "id": 8620082704,
+        "metres": 48
+      },
+      {
+        "id": 6327557048,
+        "metres": 69
+      },
+      {
+        "id": 5507977823,
+        "metres": 77
+      },
+      {
+        "id": 4169836444,
+        "metres": 104
+      }
+    ],
+    "matched": {
+      "events": 6,
+      "years": "2022–24",
+      "exposure": 0.128287015
+    }
+  },
+  "dft-26114": {
+    "lat": 51.50892987,
+    "lon": -0.136845039,
+    "way": {
+      "id": 1135566097,
+      "name": "Piccadilly",
+      "highway": "primary",
+      "metres": 5,
+      "tags": {
+        "lanes": "2",
+        "oneway": "yes",
+        "maxspeed": "20 mph",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 8964604713,
+        "metres": 16
+      },
+      {
+        "id": 8964604712,
+        "metres": 30
+      },
+      {
+        "id": 8964604714,
+        "metres": 75
+      },
+      {
+        "id": 8964604715,
+        "metres": 86
+      },
+      {
+        "id": 9398179387,
+        "metres": 106
+      },
+      {
+        "id": 1938450896,
+        "metres": 114
+      }
+    ],
+    "matched": {
+      "events": 0,
+      "years": "2022–24",
+      "exposure": 0.07656122
+    }
+  },
+  "tas-1": {
+    "lat": 41.3101,
+    "lon": 69.26569,
+    "way": {
+      "id": 633856617,
+      "name": "Islam Karimov Street",
+      "highway": "primary",
+      "metres": 1,
+      "tags": {
+        "lanes": "4",
+        "oneway": "yes",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      }
+    },
+    "signals": []
+  },
+  "tas-2": {
+    "lat": 41.31199,
+    "lon": 69.24049,
+    "way": {
+      "id": 1075854198,
+      "name": "Karatash Street",
+      "highway": "primary",
+      "metres": 0,
+      "tags": {
+        "lanes": "3",
+        "oneway": "yes",
+        "maxspeed": "60",
+        "lit": "yes",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 11155512294,
+        "metres": 28
+      },
+      {
+        "id": 11155512295,
+        "metres": 34
+      },
+      {
+        "id": 3797265884,
+        "metres": 41
+      },
+      {
+        "id": 355220361,
+        "metres": 43
+      },
+      {
+        "id": 11155512293,
+        "metres": 45
+      },
+      {
+        "id": 9842968092,
+        "metres": 48
+      },
+      {
+        "id": 9958183112,
+        "metres": 48
+      }
+    ]
+  },
+  "tas-3": {
+    "lat": 41.30097,
+    "lon": 69.27642,
+    "way": {
+      "id": 714757195,
+      "name": "Taras Shevchenko Street",
+      "highway": "secondary",
+      "metres": 0,
+      "tags": {
+        "lanes": "3",
+        "oneway": "yes",
+        "maxspeed": "60",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 3419030388,
+        "metres": 21
+      },
+      {
+        "id": 3419030387,
+        "metres": 29
+      },
+      {
+        "id": 3419030390,
+        "metres": 48
+      }
+    ]
+  },
+  "tas-4": {
+    "lat": 41.32767,
+    "lon": 69.28336,
+    "way": {
+      "id": 33074431,
+      "name": "Osiyo Street",
+      "highway": "secondary",
+      "metres": 0,
+      "tags": {
+        "lanes": "4",
+        "oneway": "yes",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 1860757196,
+        "metres": 27
+      },
+      {
+        "id": 5995451151,
+        "metres": 27
+      },
+      {
+        "id": 7817770697,
+        "metres": 41
+      },
+      {
+        "id": 1860757194,
+        "metres": 47
+      }
+    ]
+  },
+  "tas-5": {
+    "lat": 41.29549,
+    "lon": 69.25058,
+    "way": {
+      "id": 792988832,
+      "name": "Babur Street",
+      "highway": "primary",
+      "metres": 0,
+      "tags": {
+        "oneway": "yes",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      }
+    },
+    "signals": []
+  },
+  "tas-6": {
+    "lat": 41.30917,
+    "lon": 69.28704,
+    "way": {
+      "id": 442570730,
+      "name": "Mahtumquli Street",
+      "highway": "primary",
+      "metres": 0,
+      "tags": {
+        "lanes": "4",
+        "oneway": "yes",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      }
+    },
+    "signals": [
+      {
+        "id": 2026609196,
+        "metres": 1
+      },
+      {
+        "id": 9654509287,
+        "metres": 73
+      },
+      {
+        "id": 2026609200,
+        "metres": 78
+      },
+      {
+        "id": 2026609198,
+        "metres": 98
+      }
+    ]
+  }
+}

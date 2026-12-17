@@ -1,0 +1,188 @@
+{
+  "dft-6120": {
+    "title": "Piccadilly / Whitehorse Street",
+    "publisher": "Transport for London",
+    "coverage": "Named street",
+    "note": "View along the A4 from the Whitehorse Street junction.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.06503",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06503.mp4",
+    "view": "East toward Piccadilly Circus",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.06503",
+      "lat": 51.5054,
+      "lon": -0.14559
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "dft-6426": {
+    "title": "Oxford Street / Vere Street",
+    "publisher": "Transport for London",
+    "coverage": "Named street",
+    "note": "View within the Orchard Street to Regent Street corridor.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.08860",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.08860.mp4",
+    "view": "East along Oxford Street",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.08860",
+      "lat": 51.5147,
+      "lon": -0.14721
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "dft-6751": {
+    "title": "Waterloo to Barbican, New Bridge Street",
+    "publisher": "Neil Mossey",
+    "coverage": "Named street",
+    "note": "The ride transcript identifies New Bridge Street and Ludgate Circus. Mobile camera view.",
+    "url": "https://neilmossey.blogspot.com/2026/01/real-time-london-bike-ride-waterloo-to.html",
+    "checked": "2026-12-17"
+  },
+  "dft-7603": {
+    "title": "Millbank to Houses of Parliament",
+    "publisher": "Joolz Guides",
+    "coverage": "Named street",
+    "note": "The walking tour follows Millbank and the Horseferry Road approach to Parliament.",
+    "url": "https://www.ganjingworld.com/video/1ff6jc94d5254GrLrPRcTX4e811j1c",
+    "checked": "2026-12-17"
+  },
+  "dft-16108": {
+    "title": "Strand / Lancaster Place",
+    "publisher": "Transport for London",
+    "coverage": "Named street",
+    "note": "Traffic camera view from the Strand junction.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.06590",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06590.mp4",
+    "view": "Toward the Strand underpass entrance",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.06590",
+      "lat": 51.5114,
+      "lon": -0.11924
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "dft-16841": {
+    "title": "London Road / Thomas Doyle Street",
+    "publisher": "Transport for London",
+    "coverage": "Named street",
+    "note": "View toward Elephant and Castle.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.03611",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03611.mp4",
+    "view": "South along London Road",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.03611",
+      "lat": 51.498,
+      "lon": -0.10376
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "dft-17691": {
+    "title": "Shaftesbury Avenue / Macclesfield Street",
+    "publisher": "Transport for London",
+    "coverage": "Named street",
+    "note": "Street camera near the modelled count point.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.07458",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07458.mp4",
+    "view": "East toward Greek Street and Cambridge Circus",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.07458",
+      "lat": 51.5121,
+      "lon": -0.13158
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "dft-17917": {
+    "title": "Little Ben to Buckingham Palace",
+    "publisher": "London walking-tour publisher",
+    "coverage": "Named street",
+    "note": "The chapter list places the walk on Buckingham Palace Road at 06:46.",
+    "url": "https://www.youtube.com/watch?v=3TbwyQhYIks&t=406s",
+    "verification": "https://zolotube.com/watch?v=3TbwyQhYIks",
+    "checked": "2026-12-17"
+  },
+  "dft-18468": {
+    "title": "Cycle Superhighway 3 on Victoria Embankment",
+    "publisher": "Landscape Architects LAA",
+    "coverage": "Named street",
+    "note": "Video follows the Embankment corridor from Westminster Bridge to Blackfriars Bridge. Historical design context.",
+    "url": "https://www.landscapearchitecture.org.uk/londons-super-cycle-superhighway-embankment-section-cs3/",
+    "checked": "2026-12-17"
+  },
+  "dft-26114": {
+    "title": "Piccadilly / St James Street",
+    "publisher": "Transport for London",
+    "coverage": "Junction view",
+    "note": "Camera at the St James Street end of the study link.",
+    "url": "https://api.tfl.gov.uk/Place/JamCams_00001.06592",
+    "video": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06592.mp4",
+    "view": "Toward Piccadilly Circus",
+    "checked": "2026-12-17",
+    "camera": {
+      "id": "JamCams_00001.06592",
+      "lat": 51.5078,
+      "lon": -0.14052
+    },
+    "attribution": "Powered by TfL Open Data",
+    "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+  },
+  "tas-1": {
+    "title": "Driving around Tashkent · Islam Karimov Street",
+    "publisher": "Driving around Tashkent uploader",
+    "coverage": "Named street",
+    "note": "The publisher identifies Islam Karimov Street at 18:02. Roadside geometry may have changed since filming.",
+    "url": "https://www.youtube.com/watch?v=tALwbe9X-7M&t=1082s",
+    "checked": "2026-12-17"
+  },
+  "tas-2": {
+    "title": "Samarkand Darvoza Mall approach · 03:08",
+    "publisher": "SalamUZ",
+    "coverage": "Nearby corridor",
+    "note": "The chapter identifies the mall at 5A Qoratosh Street. The exact study point remains unverified.",
+    "url": "https://rutube.ru/video/79ad1385eaa692f9cbd4a55ce79d92a8/?t=188",
+    "verification": "https://visit.tashkent.uz/en/more/mall/230",
+    "checked": "2026-12-17"
+  },
+  "tas-3": {
+    "title": "Drive along Taras Shevchenko Street · 17:50",
+    "publisher": "SalamUZ",
+    "coverage": "Named street",
+    "note": "The publisher identifies the reconstructed section. Confirm the current layout at the study point.",
+    "url": "https://rutube.ru/video/dcfbfd95f69ca8a14dc2c1eafb01cd9f/?t=1070",
+    "verification": "https://olmazor.tashkent.uz/en/city/interesting-places/130",
+    "checked": "2026-12-17"
+  },
+  "tas-4": {
+    "title": "Osiyo Street at Amir Temur Avenue",
+    "publisher": "Tashkent Streets",
+    "coverage": "Junction view",
+    "note": "The publisher names both streets. The corner view provides context for the Osiyo survey point.",
+    "url": "https://www.youtube.com/watch?v=5nvYz-M1LWg",
+    "checked": "2026-12-17"
+  },
+  "tas-5": {
+    "title": "Babur Street and Tashkent International Airport",
+    "publisher": "Отражение души",
+    "coverage": "Nearby corridor",
+    "note": "Published walk on the airport approach of Babur Street. The study point is farther west.",
+    "url": "https://rutube.ru/video/ad20022d8421d35645d77844738c1ff3/",
+    "checked": "2026-12-17"
+  },
+  "tas-6": {
+    "title": "Maxtumquli Street before and after",
+    "publisher": "Tashkent Traffic Management Centre",
+    "coverage": "Named street",
+    "note": "The city illustrates new U-turn facilities and a signalised crossing. The video announcement does not provide a local collision evaluation.",
+    "url": "https://t.me/codd_tashkent/171",
+    "verification": "https://t.me/s/codd_tashkent/171",
+    "checked": "2026-12-17"
+  }
+}
