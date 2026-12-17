@@ -1,0 +1,129 @@
+{
+  "confidence": 0.05,
+  "validation_grid": [
+    {
+      "threshold": 0.01,
+      "tp": 82,
+      "fp": 1413,
+      "fn": 83,
+      "micro_f1": 0.09879518072289156
+    },
+    {
+      "threshold": 0.02,
+      "tp": 67,
+      "fp": 593,
+      "fn": 98,
+      "micro_f1": 0.16242424242424242
+    },
+    {
+      "threshold": 0.035,
+      "tp": 55,
+      "fp": 266,
+      "fn": 110,
+      "micro_f1": 0.22633744855967078
+    },
+    {
+      "threshold": 0.05,
+      "tp": 48,
+      "fp": 146,
+      "fn": 117,
+      "micro_f1": 0.26740947075208915
+    },
+    {
+      "threshold": 0.075,
+      "tp": 34,
+      "fp": 61,
+      "fn": 131,
+      "micro_f1": 0.26153846153846155
+    },
+    {
+      "threshold": 0.1,
+      "tp": 22,
+      "fp": 33,
+      "fn": 143,
+      "micro_f1": 0.2
+    },
+    {
+      "threshold": 0.15,
+      "tp": 11,
+      "fp": 11,
+      "fn": 154,
+      "micro_f1": 0.11764705882352941
+    },
+    {
+      "threshold": 0.25,
+      "tp": 2,
+      "fp": 1,
+      "fn": 163,
+      "micro_f1": 0.023809523809523808
+    }
+  ],
+  "iou": 0.5,
+  "default_0.25": {
+    "Czech": {
+      "images": 240,
+      "negative_images": 155,
+      "flagged_negative_images": 0,
+      "fn": 159
+    },
+    "India": {
+      "images": 240,
+      "negative_images": 125,
+      "flagged_negative_images": 0,
+      "fn": 267,
+      "fp": 2
+    }
+  },
+  "country": {
+    "Czech": {
+      "images": 240,
+      "negative_images": 155,
+      "flagged_negative_images": 36,
+      "fp": 107,
+      "fn": 138,
+      "tp": 21
+    },
+    "India": {
+      "images": 240,
+      "negative_images": 125,
+      "flagged_negative_images": 54,
+      "fp": 209,
+      "fn": 217,
+      "tp": 50
+    }
+  },
+  "damage_class": {
+    "D10": {
+      "fp": 7,
+      "fn": 40,
+      "tp": 1
+    },
+    "D00": {
+      "fn": 132,
+      "fp": 118,
+      "tp": 28
+    },
+    "D40": {
+      "fn": 126,
+      "fp": 72,
+      "tp": 17
+    },
+    "D20": {
+      "fn": 57,
+      "fp": 119,
+      "tp": 25
+    }
+  },
+  "example": [
+    {
+      "box_xyxy": [
+        0.36483,
+        0.73228,
+        0.46504,
+        0.84494
+      ],
+      "code": "D40",
+      "score": 0.18298
+    }
+  ]
+}
