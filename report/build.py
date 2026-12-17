@@ -159,6 +159,20 @@ for label, url in refs:
     p(f'<link href="{url}" color="#295E51">{escape(label)}</link>', "small")
 p('<link href="https://github.com/FirdavsJurakulov/RoadFix-AI" color="#295E51">Project repository and experiment artifacts</link>', "small")
 
+section("06  /  DESIGN SCREENING", "Street reconstruction scenarios")
+p("The reconstruction explorer links publisher footage to all sixteen preset locations. Twelve entries document the named street, two show a junction and two show a nearby corridor. Six Transport for London records have a checked traffic-camera video endpoint. Publisher footage documents conditions at the time of capture. The scoring model uses the original DfT, STATS19 and engineering inputs.")
+p("The street profile uses a nearby same-name or same-reference OpenStreetMap way, traffic signals mapped within 120 m and matched 2022–24 London incidents. Tags describe the mapped carriageway and may omit adjacent carriageways. Tashkent flow remains illustrative. A signal tag cannot establish a pedestrian phase. The interface asks operators to confirm site eligibility before applying study reductions.")
+table(["Concept", "Comparison", "Study context"], [
+    ["Pedestrian refuge", "Longest motor crossing stage and pedestrian crashes of the selected type.", "FHWA CMF 175. A marked uncontrolled crossing with no raised median."],
+    ["Pedestrian signal head start", "Seconds of lead time and pedestrian–vehicle crashes.", "FHWA CMF 9918. Signalised sites starting without a head start."],
+    ["Four-to-three road diet", "Through lanes, all-crash benchmark and capacity sensitivity.", "FHWA 19–47% literature range. Comparable undivided four-lane roads."],
+    ["Speed management", "Operating speed scenario, fixed-mass energy and free-flow time.", "WHO speed management principles. Verify operating speeds in the field."],
+    ["Protected cycling", "Length with physical separation in one direction.", "DfT LTN 1/20. Check junction continuity, loading and accessible bus stops."],
+], [124,178,173])
+p("The conditional scenario multiplies the entered baseline by one minus the product of the published relative reduction and the share of target crashes in treated locations. It requires a local annual count of the matching crash type for an absolute prediction. The risk model's KSI count remains a separate baseline. A user-entered capacity supports a constant-demand volume-to-capacity comparison.")
+p("Evaluate installations with repeat observations at comparable times and exposure. Record operating speed, crossing delay and usable refuge length, transit and vehicle queues, and crash types. Use comparison locations and account for longer-term trends and regression to the mean. Confirm site geometry, accessibility and legal requirements before construction.")
+p('<link href="https://github.com/FirdavsJurakulov/RoadFix-AI/tree/main/reconstruction" color="#295E51">Footage catalog, profile extraction, study references and scenario equations</link>', "small")
+
 doc = SimpleDocTemplate(str(HERE/"RoadFix-AI.pdf"), pagesize=A4, topMargin=49, bottomMargin=63,
                         leftMargin=54,rightMargin=54,title="RoadFix AI: From traffic-camera observations to road inspection priorities",
                         author="Firdavs Jo'raqulov",subject="CSAI-3210 RoadFix-AI project report",invariant=True)
