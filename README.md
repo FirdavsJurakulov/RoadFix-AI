@@ -1,4 +1,4 @@
-﻿# RoadFix AI
+# RoadFix AI
 
 RoadFix AI helps transport engineers choose which street segments to inspect first. It combines traffic video, road photographs, a trained road-safety model and transparent priority weights. The Central London preset contains ten DfT traffic examples. The Tashkent preset uses OpenStreetMap locations with illustrative engineering and traffic inputs.
 
@@ -39,6 +39,6 @@ python report/build.py
 
 ## Data and AI assistance
 
-DfT and STATS19 data contain public sector information under OGL v3.0. OpenStreetMap layers are ODbL 1.0. The example images and video retain their source attribution and share-alike terms. See each experiment's README for exact notices. The project distributes the Ultralytics-based inference components under AGPL-3.0.
+DfT and STATS19 data contain public sector information under OGL v3.0. OpenStreetMap layers are ODbL 1.0. The example images and video retain their source attribution and share-alike terms. See each experiment's README for exact notices. The Ultralytics YOLO weights and software are distributed under AGPL-3.0. The [upstream licence text](traffic/LICENSE.ultralytics) accompanies those components. Dataset and example media terms are documented in their respective directories.
 
 The proposal records Claude assistance with preliminary background research and structure. OpenAI Codex assisted with source research, implementation, experiments, tests, deployment and the report draft.

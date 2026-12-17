@@ -150,7 +150,7 @@ async function analyse(kind,form,file,example=false){
     }else{
       const {analyzePavement}=await import('/pavement/browser.mjs');
       const result=await analyzePavement(file,{modelUrl:'/pavement/damage.onnx',ort});image=result.summaryFrame;
-      summary=result.boxes.length+' detections · '+Object.entries(result.counts).map(([k,n])=>k+' '+n).join(' · ')+' · Box coverage '+format(result.distress,1)+'%.';
+      summary=result.boxes.length+(result.boxes.length===1?' candidate':' candidates')+' · '+Object.entries(result.counts).map(([k,n])=>k+' '+n).join(' · ')+' · Box coverage '+format(result.distress,1)+'%.';
       if(result.boxes.length)changes={distress:result.distress,pavementSource:example?'RDD2022 example photo':'Operator photo candidates'}; else summary+=' No confirmed damage estimate. Inspect the surface manually.';
     }
     const p=document.createElement('p');p.textContent=summary;target.replaceChildren(p);
