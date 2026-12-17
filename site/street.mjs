@@ -41,16 +41,20 @@ export function createClipStore() {
   };
 }
 
-export function renderClip(target, {segment,clip,previewExample,attach,remove,toggleExample}) {
-  const playing=clip ?? (previewExample?{url:exampleVideo,name:'FHWA US-101 demonstration'}:null);
+export function renderClip(target, {segment,clip,publicClip,previewExample,previewPublisher,attach,remove,toggleExample,togglePublisher}) {
+  const publisherPlaying=previewPublisher&&publicClip?.video;
+  const playing=publisherPlaying?{url:publicClip.video,name:publicClip.title}:
+    clip??(previewExample?{url:exampleVideo,name:'FHWA US-101 demonstration'}:null);
   const oldVideo=target.querySelector('video');
   const keepVideo=oldVideo && playing && oldVideo.getAttribute('src')===playing.url;
-  target.innerHTML=`<div class="charthead"><div><span class="eyebrow">Traffic evidence</span><h3>Street footage</h3></div><span class="rank-tag">${clip?'Session clip':previewExample?'Example clip':'Awaiting survey'}</span></div>
-    <div class="clip-frame">${playing?'':'<p>No footage is attached to this street.</p>'}</div>
-    <p class="hint clip-note">${clip?html(clip.name)+' · Kept in this tab for the current session.':previewExample?'FHWA US-101 example footage illustrates the workflow. The selected street has no linked survey footage.':'Attach your own survey clip or watch the separately labelled demonstration.'}</p>
+  target.innerHTML=`<div class="charthead"><div><span class="eyebrow">Traffic evidence</span><h3>Street footage</h3></div><span class="rank-tag">${publisherPlaying?'Publisher clip':clip?'Session clip':previewExample?'Example clip':html(publicClip?.coverage??'Awaiting survey')}</span></div>
+    <div class="clip-frame">${playing?'':publicClip?`<div class="source-preview"><strong>${html(publicClip.title)}</strong><span>${html(publicClip.publisher)}</span>${publicClip.video?'<button type="button" class="secondary publisher-toggle">Play traffic camera</button>':`<a class="secondary" href="${html(publicClip.url)}" target="_blank" rel="noopener noreferrer">Watch at the source</a>`}</div>`:'<p>No footage is attached to this street.</p>'}</div>
+    <p class="hint clip-note">${publisherPlaying?'Rolling traffic camera feed. Availability and direction can change.':clip?html(clip.name)+' · Kept in this tab for the current session.':previewExample?'FHWA US-101 example footage illustrates the counting workflow.':publicClip?html(publicClip.note):'Attach your own survey clip or watch the separately labelled demonstration.'}</p>
     <div class="clip-actions"><label class="secondary file-pick"><input type="file" accept="video/*" aria-label="Attach traffic video to ${html(segment.name)}"><span>${clip?'Replace video':'Attach video'}</span></label>
     <a class="secondary" href="#evidence">Analyse traffic</a>
-    <button type="button" class="link clip-toggle">${clip?'Remove clip':previewExample?'Hide example':'Watch example'}</button></div>`;
+    <button type="button" class="link clip-toggle">${clip?'Remove clip':previewExample?'Hide example':'Watch example'}</button>
+    ${publisherPlaying?'<button type="button" class="link publisher-toggle">Hide traffic camera</button>':clip&&publicClip?.video?'<button type="button" class="link publisher-toggle">Play traffic camera</button>':''}</div>
+    ${publicClip?`<p class="hint source-credit"><strong>${html(publicClip.coverage)}</strong> · <a href="${html(publicClip.url)}" target="_blank" rel="noopener noreferrer">${html(publicClip.attribution??publicClip.publisher)}</a>${publicClip.verification?` · <a href="${html(publicClip.verification)}" target="_blank" rel="noopener noreferrer">Location reference</a>`:''}${publicClip.terms?` · <a href="${html(publicClip.terms)}" target="_blank" rel="noopener noreferrer">Data terms</a>`:''}</p>`:''}`;
   if (playing) {
     const video=keepVideo ? oldVideo : document.createElement('video');
     if (!keepVideo) {
@@ -58,8 +62,11 @@ export function renderClip(target, {segment,clip,previewExample,attach,remove,to
       video.playsInline=true;
       video.preload='metadata';
       video.src=playing.url;
+      if(publisherPlaying) video.addEventListener('error',()=>{
+        if(video.isConnected) target.querySelector('.clip-note').textContent='The publisher video is currently unavailable here. Try opening the source link.';
+      });
     }
-    video.setAttribute('aria-label',clip?'Survey footage for '+segment.name:playing.name);
+    video.setAttribute('aria-label',clip&&!publisherPlaying?'Survey footage for '+segment.name:playing.name);
     target.querySelector('.clip-frame').append(video);
   }
   if (clip?.observation) {
@@ -81,4 +88,6 @@ export function renderClip(target, {segment,clip,previewExample,attach,remove,to
     if (file) attach(file);
   });
   target.querySelector('.clip-toggle').onclick=clip?remove:toggleExample;
+  const publisherButton=target.querySelector('.publisher-toggle');
+  if(publisherButton)publisherButton.onclick=togglePublisher;
 }

@@ -1,11 +1,18 @@
 import {createStreetMap} from './map.mjs';
 import {createClipStore,exampleVideo,format,html,labels,renderBreakdown,renderClip} from './street.mjs';
+import {createReconstruction} from './reconstruction.mjs';
 
 const $=id=>document.getElementById(id);
 const storageKey='roadfix-surveys-v1';
 let workspace, geo, city='london', segments=[], results=[], selected, dialogMode, updateSequence=0, weights;
 let showExample=false;
+let showPublisher=false, footageRequested=false;
 const clips=createClipStore();
+const reconstruction=createReconstruction($('reconstruction'),{
+  onStreet:id=>selectSegment(id),
+  onArea:area=>loadCity(area).catch(err=>message(err.message)),
+  openFootage:()=>{footageRequested=true;location.hash='network'}
+});
 const streetMap=createStreetMap($('map'),{
   onSelect:id=>selectSegment(id,{inspect:true}),
   onImageryStatus:text=>{
@@ -37,11 +44,21 @@ async function api(url,init){
 }
 function active(){return segments.find(s=>s.id===selected)}
 function source(s){return [s.source,s.flowSource].filter(Boolean).join(' · ')}
+function evidenceAtStudyPoint(segment){
+  const original=workspace.profiles?.[segment.id];
+  if(!original) return false;
+  return Math.hypot(segment.lat-original.lat,(segment.lon-original.lon)*Math.cos(segment.lat*Math.PI/180))*111195<=30;
+}
 function changeView(){
-  const tab=['network','evidence','study'].includes(location.hash.slice(1))?location.hash.slice(1):'network';
+  const tab=['network','reconstruction','evidence','study'].includes(location.hash.slice(1))?location.hash.slice(1):'network';
   for(const el of document.querySelectorAll('.view'))el.hidden=el.id!==tab;
   for(const a of document.querySelectorAll('nav a')){a.classList.toggle('active',a.hash==='#'+tab);if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(tab!=='network')$('streetVideo').querySelector('video')?.pause();
+  if(tab==='reconstruction'&&results.length)drawReconstruction();
+  if(tab==='network'&&footageRequested){
+    footageRequested=false;
+    $('streetVideo').scrollIntoView({block:'start'});
+  }
 }
 window.addEventListener('hashchange',changeView);
 changeView();
@@ -49,7 +66,7 @@ async function loadCity(next){
   const seq=++updateSequence;
   const data=await api('/api/city/'+next);if(seq!==updateSequence)return;
   city=next;geo=data.geo;workspace=data;weights=saved[city]?.weights??data.weights;
-  segments=saved[city]?.segments??data.segments;selected=null;showExample=false;
+  segments=saved[city]?.segments??data.segments;selected=null;showExample=false;showPublisher=false;
   try{await refresh()}catch(err){
     if(!saved[city])throw err;
     weights=data.weights;segments=data.segments;await refresh();message('The saved survey could not be read. The study-area examples are displayed.');
@@ -64,7 +81,7 @@ async function refresh(){
 }
 function selectSegment(id,{inspect=false,reveal=false}={}){
   if (!results.some(row=>row.id===id)) return;
-  if (selected!==id) showExample=false;
+  if (selected!==id) {showExample=false;showPublisher=false}
   selected=id;
   render();
   if (reveal) streetMap.showSegment(active());
@@ -74,15 +91,23 @@ function selectSegment(id,{inspect=false,reveal=false}={}){
   }
 }
 let lastClipState;
+function drawReconstruction(){
+  const hasOriginal=evidenceAtStudyPoint(active());
+  reconstruction.render({area:city,segments,selected,results,profiles:hasOriginal?workspace.profiles??{}:{},
+    footage:hasOriginal?workspace.footage??{}:{}});
+}
 function drawClip(){
   const segment=active();
   const clip=clips.get(city,selected);
-  if(lastClipState?.segment===segment&&lastClipState.clip===clip&&lastClipState.showExample===showExample) return;
-  lastClipState={segment,clip,showExample};
-  renderClip($('streetVideo'),{segment,clip,previewExample:showExample,
-    attach:file=>{clips.attach(city,selected,file);showExample=false;$('analyseAttached').hidden=false;drawClip()},
+  const publicClip=evidenceAtStudyPoint(segment)?workspace.footage?.[selected]:null;
+  if(lastClipState?.segment===segment&&lastClipState.clip===clip&&lastClipState.showExample===showExample&&
+    lastClipState.showPublisher===showPublisher) return;
+  lastClipState={segment,clip,showExample,showPublisher};
+  renderClip($('streetVideo'),{segment,clip,publicClip,previewExample:showExample,previewPublisher:showPublisher,
+    attach:file=>{clips.attach(city,selected,file);showExample=false;showPublisher=false;$('analyseAttached').hidden=false;drawClip()},
     remove:()=>{clips.remove(city,selected);showExample=false;$('analyseAttached').hidden=true;drawClip()},
-    toggleExample:()=>{showExample=!showExample;drawClip()}
+    toggleExample:()=>{showExample=!showExample;showPublisher=false;drawClip()},
+    togglePublisher:()=>{showPublisher=!showPublisher;showExample=false;drawClip()}
   });
 }
 function sorted(){
@@ -108,6 +133,7 @@ function render(){
   $('streetMeta').textContent=source(s);
   renderBreakdown($('priorityBreakdown'),r,weights,results.indexOf(r)+1,results.length);
   drawClip();
+  if(!$('reconstruction').hidden)drawReconstruction();
   const carShare=Math.max(0,1-s.goodsShare-s.busShare-s.motorcycleShare-s.cycleShare);
   const parts=[['Cars/taxis',carShare,'#376e60'],['Goods',s.goodsShare,'#d47b52'],['Buses',s.busShare,'#7485a0'],['Motorcycles',s.motorcycleShare,'#c6a25e'],['Cycles',s.cycleShare,'#9dbdac']];
   const metric=(title,value,unit,body='')=>'<article class="metric"><h3>'+title+'</h3><strong>'+value+'</strong><small>'+unit+'</small>'+body+'</article>';

@@ -7,7 +7,8 @@ import {handleApi} from './server.mjs';
 const root = new URL('../',import.meta.url);
 const assets = new Map([
   ['/', 'site/index.html'],
-  ...['style.css','app.mjs','map.mjs','street.mjs'].map(name => ['/'+name,'site/'+name]),
+  ...['style.css','app.mjs','map.mjs','street.mjs','design-diagram.mjs','reconstruction.mjs'].map(name => ['/'+name,'site/'+name]),
+  ['/reconstruction/model.mjs','reconstruction/model.mjs'],
   ...['traffic/browser.mjs','traffic/tracker.mjs','pavement/browser.mjs','traffic/models/traffic.onnx',
     'pavement/damage.onnx','pavement/field-sample.jpg','traffic/examples/us101.mp4'].map(path => ['/'+path,path]),
   ...['leaflet.js','leaflet.css','leaflet.js.map','images/layers.png','images/layers-2x.png'].map(

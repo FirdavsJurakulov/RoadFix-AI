@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1f2b2a"><title>RoadFix AI · Road network screening</title><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header class="mast"><div class="mast-inner"><a class="brand" href="#network" aria-label="RoadFix home"><span class="mark"><i></i><i></i><i></i></span>RoadFix <strong>AI</strong></a><nav aria-label="Workspace"><a href="#network">Network</a><a href="#evidence">Evidence</a><a href="#study">Study</a></nav><span class="mast-meta">Road engineering workspace</span></div></header>
+<header class="mast"><div class="mast-inner"><a class="brand" href="#network" aria-label="RoadFix home"><span class="mark"><i></i><i></i><i></i></span>RoadFix <strong>AI</strong></a><nav aria-label="Workspace"><a href="#network">Network</a><a href="#reconstruction">Reconstruction</a><a href="#evidence">Evidence</a><a href="#study">Study</a></nav><span class="mast-meta">Road engineering workspace</span></div></header>
 <main>
 <p id="status" role="status" hidden></p>
 <section id="network" class="view">
@@ -19,11 +19,12 @@
 <section class="rank-panel"><div class="panelhead"><div><span class="eyebrow">Inspection queue</span><h2>Ranked segments</h2></div><button id="weights" class="secondary">Weights</button></div><label class="sort">Order by<select id="order"><option value="score">Priority score</option><option value="cost">Estimated cost</option><option value="efficiency">Score per million</option></select></label><div id="ranking" aria-label="Ranked segments"></div><div class="rankfoot"><span id="listcount"></span><button id="csv" class="link">Download CSV ↓</button></div></section>
 </div>
 <section id="streetInspection" aria-labelledby="streetTitle" hidden>
-<div class="detailhead"><div><span class="eyebrow">Selected segment</span><h2 id="streetTitle" tabindex="-1"></h2><p id="streetMeta"></p></div><button class="secondary" id="edit">Edit inputs</button></div>
+<div class="detailhead"><div><span class="eyebrow">Selected segment</span><h2 id="streetTitle" tabindex="-1"></h2><p id="streetMeta"></p></div><div class="street-actions"><button class="secondary" id="edit">Edit inputs</button><a class="primary" href="#reconstruction">Explore reconstruction</a></div></div>
 <div class="inspection-grid"><article id="streetVideo" class="paper"></article><article id="priorityBreakdown" class="paper"></article></div>
 <div id="dossier"></div>
 </section>
 </section>
+<section id="reconstruction" class="view" aria-label="Street reconstruction" hidden></section>
 <section id="evidence" class="view" hidden><div class="heading"><div><span class="eyebrow">Field observations</span><h1>Segment evidence<span class="period">.</span></h1><p>Process a traffic survey or pavement photo on this device.</p></div><label class="city-label">Selected segment<select id="evidenceSegment"></select></label></div>
 <div class="evidencegrid"><article class="paper"><span class="eyebrow">Traffic video</span><h2>Count line crossings</h2><p>Use a stationary camera with both directions visible. Place the line across the travelled lanes.</p>
 <form id="trafficForm"><label>Video file<input type="file" name="clip" accept="video/*" required></label><div class="fields"><label>Line direction<select name="axis"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label><label>Position (%)<input type="number" name="line" value="55" min="5" max="95" required></label><label>Daily equivalent hours<input type="number" name="hours" value="12" min="1" max="24" step=".1" required></label></div><p class="hint">Projected daily motor flow = observed hourly motor flow × equivalent hours. Calibrate this assumption with a local all-day survey.</p><button class="primary">Analyse traffic</button><button type="button" class="secondary" id="analyseAttached" hidden>Analyse attached clip</button></form><div id="trafficResult" aria-live="polite"></div><p class="hint">Example clip adapted from FHWA NGSIM, US-101, June 2005. <a href="https://catalog.data.gov/dataset/next-generation-simulation-ngsim-program-us-101-videos">Source</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></article>

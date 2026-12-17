@@ -4,8 +4,9 @@ import {defaultWeights, rankSegments} from './scoring.mjs';
 import {makePresets} from './presets.mjs';
 
 const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const [londonMap, tashkentMap, riskModel, londonSegments] = await Promise.all([
-  load('../geo/london.json'), load('../geo/tashkent.json'), load('../risk/model.json'), load('../risk/examples.json')
+const [londonMap, tashkentMap, riskModel, londonSegments, profiles, footage] = await Promise.all([
+  load('../geo/london.json'), load('../geo/tashkent.json'), load('../risk/model.json'), load('../risk/examples.json'),
+  load('../reconstruction/profiles.json'), load('../reconstruction/footage.json')
 ]);
 const maps = {london: londonMap, tashkent: tashkentMap};
 const targets = [[69.265,41.312],[69.238,41.315],[69.278,41.30],[69.287,41.326],[69.249,41.298],[69.29,41.31]];
@@ -28,7 +29,9 @@ export async function handleApi(req, res, path) {
   if (path.startsWith('/api/city/') && req.method === 'GET') {
     const city = path.slice('/api/city/'.length);
     if (!Object.hasOwn(presets,city)) return json(res,{error:'Unknown study area.'},404);
-    return json(res,{segments:presets[city],geo:maps[city],weights:defaultWeights,currency:city==='london'?'GBP':'UZS'});
+    const records = data => Object.fromEntries(presets[city].map(({id})=>[id,data[id]]));
+    return json(res,{segments:presets[city],geo:maps[city],weights:defaultWeights,currency:city==='london'?'GBP':'UZS',
+      profiles:records(profiles),footage:records(footage)});
   }
   if (path !== '/api/rank' || req.method !== 'POST') return json(res,{error:'API route unavailable.'},404);
   if (!req.headers['content-type']?.startsWith('application/json')) return json(res,{error:'Use application/json.'},415);

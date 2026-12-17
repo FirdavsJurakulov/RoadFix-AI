@@ -15,8 +15,15 @@ test('local server serves the dashboard, model inputs, ranking API and seekable 
   const runtime=await fetch(base+'/vendor/ort/ort-wasm-simd-threaded.wasm',{method:'HEAD'});
   assert.equal(runtime.headers.get('content-type'),'application/wasm');
 
-  const {segments,weights}=await fetch(base+'/api/city/london').then(r=>r.json());
+  const {segments,weights,profiles,footage}=await fetch(base+'/api/city/london').then(r=>r.json());
   assert.equal(segments.length,10);
+  for(const {id} of segments) {
+    assert.ok(profiles[id].matched.events>=0);
+    assert.match(footage[id].url,/^https:\/\//);
+  }
+  const uzbek=await fetch(base+'/api/city/tashkent').then(r=>r.json());
+  assert.equal(uzbek.segments.length,6);
+  assert.ok(uzbek.segments.every(({id})=>uzbek.footage[id]?.url && !uzbek.profiles[id].matched));
   const response=await fetch(base+'/api/rank',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({city:'london',segments,weights})});
   assert.equal(response.status,200);
